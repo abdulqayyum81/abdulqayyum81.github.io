@@ -1,0 +1,445 @@
+<title>Abdul Qayyum Portfolio</title>
+<meta name="claude:search" content="A plain black-and-white developer portfolio for a full-stack and Android developer. It shows a client case study with an architecture diagram, playable video samples (documentary, animated explainer, 3D montage, animated Shorts), 3D game and city renders, a grid of Android apps, web and AI tools, experience, education, skills and contact details. Minimal Western-style personal website, similar to a developer resume site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: plain, Western, résumé-like. IDEA: a printed developer CV turned into a page.
+   PICTURE: the case-study diagram and real app icons. COLOUR: black on white, greys only.
+   TYPE: Inter throughout. LAYOUT: one centred column, thin rules between sections. */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #5f5f5f;
+  --line: #e3e3e3;
+  --accent: #111111;
+  --accent-soft: #f2f2f2;
+  --code: #333333;
+  --display: "Inter", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111111; --surface: #111111; --ink: #ededed; --muted: #a0a0a0; --line: #2a2a2a;
+  --accent: #ededed; --accent-soft: #1d1d1d; --code: #c8c8c8; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111111; --surface: #111111; --ink: #ededed; --muted: #a0a0a0; --line: #2a2a2a;
+  --accent: #ededed; --accent-soft: #1d1d1d; --code: #c8c8c8; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0; }
+.label { font-size: .9rem; color: var(--muted); }
+.mono { font-family: var(--mono); font-size: .8rem; color: var(--code); }
+.sec-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; max-width: 62ch; }
+.sec-head p { color: var(--muted); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Hero */
+.hero { padding-block: 64px 48px; display: grid; grid-template-columns: 1fr; gap: 40px; max-width: 760px; }
+.who { display: flex; align-items: center; gap: 14px; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); flex: none; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: -.02em; }
+.hero h1 span { color: var(--ink); }
+.hero .role { font-family: var(--display); font-size: clamp(1.15rem, 2.2vw, 1.45rem); font-weight: 500; margin-top: 14px; }
+.hero .lede { color: var(--muted); margin-top: 16px; max-width: 54ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn { font: 500 .95rem var(--body); border-radius: 8px; padding: 10px 18px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:hover { transform: translateY(-1px); }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px; font-size: .92rem; }
+.nav a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+.nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* Video and gallery */
+.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.vid { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.vid video, .shot img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); background: var(--accent-soft); }
+.vid p, .shot p { color: var(--muted); font-size: .92rem; }
+.vid .meta { font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+.vid video { aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.shorts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 620px; }
+.shorts video { aspect-ratio: 9 / 16; object-fit: cover; }
+.sub-head { display: flex; flex-direction: column; gap: 6px; margin: 44px 0 18px; max-width: 62ch; }
+.sub-head p { color: var(--muted); }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.shot { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.shot img { aspect-ratio: 16 / 9; object-fit: cover; }
+.list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+/* Numbers */
+.counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.counts div { padding: 20px 22px; border-right: 1px solid var(--line); }
+.counts div:last-child { border-right: 0; }
+.counts b { display: block; font-family: var(--display); font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.counts span { color: var(--muted); font-size: .9rem; }
+
+/* Case study */
+.case { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.case > * { min-width: 0; }
+.case ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; }
+.case li::marker { color: var(--accent); }
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; overflow-x: auto; }
+.diagram svg { width: 100%; min-width: 440px; height: auto; display: block; }
+.diagram text { font-family: var(--mono); font-size: 11px; fill: var(--ink); }
+.diagram .sub { fill: var(--muted); font-size: 10px; }
+.diagram rect.box { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; }
+.diagram rect.hot { fill: var(--accent-soft); stroke: var(--accent); }
+.diagram path { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+.diagram path.hot { stroke: var(--accent); stroke-dasharray: 4 3; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.tag { font-family: var(--mono); font-size: .72rem; padding: 3px 8px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); color: var(--code); }
+
+/* Apps */
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.app { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.app-top { display: flex; gap: 14px; align-items: center; }
+.app img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+.app-top div { min-width: 0; }
+.app .mono { display: block; overflow-wrap: anywhere; }
+.app p { color: var(--muted); font-size: .92rem; }
+.app .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.app.feature { grid-column: span 2; flex-direction: row; gap: 20px; align-items: stretch; }
+.app.feature img { width: 120px; height: 120px; border-radius: 22px; }
+.app.feature .body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+/* Studio + experience */
+.timeline { display: grid; gap: 0; }
+.entry { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.entry:last-child { border-bottom: 0; }
+.entry .when { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+.entry p { color: var(--muted); margin-top: 6px; max-width: 64ch; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+.skills h3 { font-size: 1rem; margin-bottom: 10px; }
+.skills .tags { margin-top: 0; }
+
+.contact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end; }
+.contact h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.contact-list { display: grid; gap: 6px; font-family: var(--mono); font-size: .9rem; }
+.contact-list span { user-select: all; }
+footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
+#copied { color: var(--accent); font-size: .85rem; min-height: 1.2em; }
+
+@media (max-width: 860px) {
+  .hero, .case { grid-template-columns: 1fr; }
+  .apps, .gallery, .list { grid-template-columns: 1fr 1fr; }
+  .counts { grid-template-columns: 1fr 1fr; }
+  .counts div:nth-child(2) { border-right: 0; }
+  .counts div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .apps, .videos, .gallery, .list { grid-template-columns: 1fr; }
+  .shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .app.feature { grid-column: auto; flex-direction: column; }
+  .app.feature img { width: 72px; height: 72px; border-radius: 16px; }
+  .entry { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: transform .15s ease; }
+}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="who"><img class="avatar" src="photo.jpg" alt="Abdul Qayyum"><span class="label">Sargodha, Pakistan · remote worldwide</span></div>
+      <h1 style="margin-top:16px">Abdul <span>Qayyum</span></h1>
+      <p class="role">Full-stack &amp; Android developer · 3D &amp; motion</p>
+      <p class="lede">I build products end to end: the Android app, the web app behind it, the cloud it runs on, and the Play Store release. I also make animated videos, 3D worlds and games, mostly generated in code with Python, Blender and Unity. Right now I keep a production AI captioning SaaS fast and stable on AWS, and run DUODEVS, my own app studio.</p>
+      <nav class="nav" aria-label="Sections"><a href="#work">Case study</a><a href="#video">Video &amp; motion</a><a href="#worlds">3D &amp; games</a><a href="#apps">Apps</a><a href="#tools">Web &amp; AI</a><a href="#experience">Experience</a></nav>
+      <div class="hero-actions">
+        <button class="btn" id="copy-email" type="button">Copy email</button>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+      <p id="copied" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <div class="counts" style="margin-bottom:56px">
+    <div><b>15+</b><span>Android apps &amp; games built</span></div>
+    <div><b>10+</b><span>animated videos produced</span></div>
+    <div><b>12</b><span>production releases in one week</span></div>
+    <div><b>1.8 km</b><span>3D city generated in code</span></div>
+  </div>
+
+  <section id="work">
+    <div class="sec-head">
+      <span class="label">Case study · client work · Oct 2026 – now</span>
+      <h2>Bolti AI: keeping video exports from taking the server down</h2>
+      <p>Bolti adds animated captions to short videos in English and Urdu. I took over the live codebase (Next.js site, Flutter app, Whisper transcription server) and rebuilt the export path.</p>
+    </div>
+    <div class="case">
+      <ul>
+        <li><b>The problem:</b> every caption export ran FFmpeg and Canvas on a small web server, and heavy jobs could exhaust its memory.</li>
+        <li>Moved rendering to an AWS Lambda worker, with a 20-second fallback to the local worker if Lambda doesn't pick the job up.</li>
+        <li>Built an authenticated TLS tunnel so Lambda reaches the private PostgreSQL database without opening the database port.</li>
+        <li>Replaced blocking requests with a job queue that shows live 0–100% progress and returns a signed CloudFront download link.</li>
+        <li>Combined three caption render passes into a single FFmpeg encode.</li>
+        <li>Added CloudFront CDN delivery and 720p preview copies for smooth editor scrubbing, inside the AWS free tier.</li>
+        <li>Shipped editor features: per-word styling menu, per-line motion templates and new animated caption templates.</li>
+        <li>Shipped 12 production releases (v54 to v65) in one week, and published Android app updates (v1.44) to Google Play.</li>
+        <li>Added a spending cap on Lambda and fixed an export crash, so cloud costs stay predictable.</li>
+      </ul>
+      <div>
+        <div class="diagram" role="img" aria-label="Export architecture: the editor posts a job to the Next.js app on EC2, which stores it in PostgreSQL and sends it to a Lambda worker. The worker reads the database through a TLS tunnel, renders with FFmpeg, uploads to S3, and the user downloads through CloudFront.">
+          <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted);stroke:none"/></marker></defs>
+            <rect class="box" x="10" y="20" width="120" height="50" rx="8"/><text x="22" y="42">Editor</text><text class="sub" x="22" y="58">browser / app</text>
+            <rect class="box" x="170" y="20" width="130" height="50" rx="8"/><text x="182" y="42">Next.js on EC2</text><text class="sub" x="182" y="58">PM2 · Nginx</text>
+            <rect class="box" x="170" y="120" width="130" height="50" rx="8"/><text x="182" y="142">PostgreSQL</text><text class="sub" x="182" y="158">export_jobs queue</text>
+            <rect class="box hot" x="330" y="20" width="120" height="50" rx="8"/><text x="342" y="42">Lambda worker</text><text class="sub" x="342" y="58">FFmpeg + Canvas</text>
+            <rect class="box" x="330" y="120" width="120" height="50" rx="8"/><text x="342" y="142">S3</text><text class="sub" x="342" y="158">rendered MP4</text>
+            <rect class="box" x="170" y="225" width="130" height="50" rx="8"/><text x="182" y="247">CloudFront</text><text class="sub" x="182" y="263">signed URL</text>
+            <path d="M130 45 H166" marker-end="url(#ar)"/>
+            <path d="M235 70 V116" marker-end="url(#ar)"/>
+            <path d="M300 45 H326" marker-end="url(#ar)"/>
+            <path class="hot" d="M360 70 C360 100 320 120 304 135" marker-end="url(#ar)"/>
+            <text class="sub" x="366" y="98">TLS tunnel</text>
+            <path d="M390 70 V116" marker-end="url(#ar)"/>
+            <path d="M390 170 V250 H304" marker-end="url(#ar)"/>
+            <path d="M170 250 H70 V74" marker-end="url(#ar)"/>
+            <text class="sub" x="76" y="244">download</text>
+          </svg>
+        </div>
+        <div class="tags">
+          <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">Drizzle</span><span class="tag">AWS Lambda</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">FFmpeg</span><span class="tag">Flutter</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="sec-head">
+      <span class="label">Video &amp; motion</span>
+      <h2>Animated videos, made in code</h2>
+      <p>Every frame, transition and most of the sound below is generated with Python (skia, Blender, NumPy) and finished in FFmpeg. Narration uses an AI neural voice. Archival art is public domain and credited on screen.</p>
+    </div>
+    <div class="videos">
+      <div class="vid">
+        <video controls preload="none" playsinline poster="media/documentary.jpg" src="media/documentary.mp4"></video>
+        <h3>Faceless documentary opening</h3>
+        <span class="meta">16:9 · 1080p · first 40 s of 72 s</span>
+        <p>The 1720 South Sea Bubble: hook, title card, animated map and a live price chart, with sound design mastered for YouTube.</p>
+      </div>
+      <div class="vid">
+        <video controls preload="none" playsinline poster="media/explainer.jpg" src="media/explainer.mp4"></video>
+        <h3>2D animated explainer</h3>
+        <span class="meta">16:9 and 9:16 · 50 s</span>
+        <p>One idea from a self-help book in my own words, with eased motion, kinetic type timed to the voice and a rebuilt vertical cut.</p>
+      </div>
+      <div class="vid">
+        <video controls preload="none" playsinline poster="media/summer.jpg" src="media/summer.mp4"></video>
+        <h3>3D ambient montage</h3>
+        <span class="meta">4:5 · 34 s · Blender + Python</span>
+        <p>Six low-poly scenes of a summer town, each modelled, animated and lit by script, with its own generated soundscape.</p>
+      </div>
+      <div class="vid">
+        <img src="media/doc-thumb.jpg" alt="Documentary thumbnail: Even Newton fell for it" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)">
+        <h3>Thumbnails</h3>
+        <span class="meta">1280 × 720</span>
+        <p>Matching YouTube thumbnails designed with the same palette and type system as each video.</p>
+      </div>
+    </div>
+
+    <div class="sub-head">
+      <h3>"Wait, Really?" animated Shorts channel</h3>
+      <p>My own YouTube Shorts channel: weird facts and survival science in about 30 seconds. Characters, sets, voice and sound effects are all built in Python.</p>
+    </div>
+    <div class="shorts">
+      <video controls preload="none" playsinline poster="media/short-rip.jpg" src="media/short-rip.mp4" aria-label="Short: escaping a rip current"></video>
+      <video controls preload="none" playsinline poster="media/short-car.jpg" src="media/short-car.mp4" aria-label="Short: escaping a sinking car"></video>
+      <video controls preload="none" playsinline poster="media/short-sleep.jpg" src="media/short-sleep.mp4" aria-label="Short: what happens if you stop sleeping"></video>
+    </div>
+
+    <div class="sub-head">
+      <h3>Booklight: book-summary channel</h3>
+      <p>Long-form animated summaries of personal-finance and self-help books, with script, voice, edit and three thumbnail options per video. Four books finished so far.</p>
+    </div>
+    <div class="gallery">
+      <div class="shot"><img src="media/book-psych.jpg" alt="Book summary thumbnail: janitor with 8 million versus Wall Street with zero"></div>
+      <div class="shot"><img src="media/book-zero.jpg" alt="Book summary thumbnail: age 30 versus age 85"></div>
+      <div class="shot"><img src="media/book-millionaire.jpg" alt="Book summary thumbnail: fake rich"></div>
+    </div>
+  </section>
+
+  <section id="worlds">
+    <div class="sec-head">
+      <span class="label">3D &amp; games</span>
+      <h2>3D worlds and game levels</h2>
+      <p>Game-ready environments built for mobile budgets, from a parkour game to an open-world city.</p>
+    </div>
+    <div class="sub-head" style="margin-top:0">
+      <h3>Skyline Parkour</h3>
+      <p>Competitive 3D parkour game for Android. Floating-island courses (Skyline Docks, Clockwork Spire) modelled in Blender, built in Unity and exported as a signed APK, planned for 60 fps on mid-range phones.</p>
+    </div>
+    <div class="gallery">
+      <div class="shot"><img src="media/skyline-docks.jpg" alt="Skyline Docks course render"><p>Course 1 render</p></div>
+      <div class="shot"><img src="media/skyline-spire.jpg" alt="Clockwork Spire course render"><p>Course 2 render</p></div>
+      <div class="shot"><img src="media/skyline-unity.jpg" alt="Skyline Parkour in-game view in Unity"><p>In-game view</p></div>
+    </div>
+    <div class="sub-head">
+      <h3>Open-world city map</h3>
+      <p>A 1.8 km city generated entirely by Python in Blender: downtown towers with walk-in lobbies, furnished houses, 12 international districts, natural trees and physics colliders on every object. Exported as GLB for Unity, Unreal or Godot.</p>
+    </div>
+    <div class="gallery">
+      <div class="shot"><img src="media/city-downtown.jpg" alt="Downtown aerial view of the generated city"><p>Downtown</p></div>
+      <div class="shot"><img src="media/city-japan.jpg" alt="Japanese district with pagoda and torii gate"><p>Japanese district</p></div>
+      <div class="shot"><img src="media/city-souk.jpg" alt="Arabic souk district with domes"><p>Arabic souk</p></div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="sec-head">
+      <span class="label">DUODEVS studio · own products</span>
+      <h2>Apps and games built for Google Play</h2>
+      <p>Each one is packaged as a signed release bundle with store listing and privacy policy. Most run fully offline with no ads and no data collection. Also built: Starlight Piano, Fridge Tidy, Escape Run, Snake, Bubble Bounce Safari, Tiki Pop Island Safari and HealthMont.</p>
+    </div>
+    <div class="apps">
+      <article class="app feature">
+        <img src="icons/nitroapex.png" alt="Nitro Apex icon">
+        <div class="body">
+          <div><h3>Nitro Apex</h3><span class="mono">com.nitroapex.racing · v1.0.7</span></div>
+          <p>3D street racing for phones: 14 cars, 12 city circuits from Monaco to Tokyo, a 20-event career, a weekly event every Monday, paint and performance upgrades, and in-app purchases. Now being ported to Unity.</p>
+          <div class="facts"><span class="tag">Kotlin</span><span class="tag">3D</span><span class="tag">Play Billing</span><span class="tag">Unity</span></div>
+        </div>
+      </article>
+      <article class="app">
+        <div class="app-top"><img src="icons/paperly.png" alt="Paperly PDF icon"><div><h3>Paperly PDF</h3><span class="mono">com.duodevs.paperly · v1.1</span></div></div>
+        <p>PDF reader plus 25+ tools: convert to Word, merge, split, compress, sign, watermark. Originals are never changed.</p>
+        <div class="facts"><span class="tag">PDF.js</span><span class="tag">pdf-lib</span><span class="tag">WebView bridge</span></div>
+      </article>
+      <article class="app">
+        <div class="app-top"><img src="icons/bubbletubes.png" alt="Bubble Tubes icon"><div><h3>Bubble Tubes</h3><span class="mono">com.duodevs.bubbletubes</span></div></div>
+        <p>Colour-sort puzzle with 1,000 generated levels, every one checked solvable by a test script. Colour-blind mode.</p>
+        <div class="facts"><span class="tag">Level generator</span><span class="tag">Automated tests</span></div>
+      </article>
+      <article class="app">
+        <div class="app-top"><img src="icons/blockbloom.png" alt="Block Bloom icon"><div><h3>Block Bloom</h3><span class="mono">com.duodevs.blockbloom</span></div></div>
+        <p>Garden block puzzle: endless mode plus 120 adventure levels in 12 chapters, shop, daily streaks.</p>
+        <div class="facts"><span class="tag">Game design</span><span class="tag">Retention</span></div>
+      </article>
+      <article class="app">
+        <div class="app-top"><img src="icons/vidora.png" alt="Vidora Player icon"><div><h3>Vidora Player</h3><span class="mono">com.duodevs.vidora</span></div></div>
+        <p>Video library and player with continue-watching, PIN-locked private folder and HLS stream support.</p>
+        <div class="facts"><span class="tag">Media</span><span class="tag">HLS</span></div>
+      </article>
+      <article class="app">
+        <div class="app-top"><img src="icons/orbithop.png" alt="Orbit Hop icon"><div><h3>Orbit Hop</h3><span class="mono">com.duodevs.orbithop</span></div></div>
+        <p>One-tap space arcade game with 15 code-drawn critters, combos and daily missions.</p>
+        <div class="facts"><span class="tag">Arcade</span><span class="tag">Procedural art</span></div>
+      </article>
+      <article class="app">
+        <div class="app-top"><img src="icons/glowup.png" alt="Glow Up Studio icon"><div><h3>Glow Up Studio</h3><span class="mono">com.duodevs.glowupstudio</span></div></div>
+        <p>Kids' spa, makeup and dress-up game with about 60 recolourable items and a judged fashion challenge.</p>
+        <div class="facts"><span class="tag">Casual</span><span class="tag">Kids</span></div>
+      </article>
+      <article class="app">
+        <div class="app-top"><img src="icons/stylishname.png" alt="Stylish Name Maker icon"><div><h3>Stylish Name Maker</h3><span class="mono">com.duodevs.stylishname</span></div></div>
+        <p>Turns a name into 206 font and decoration styles, and marks styles the phone can't display.</p>
+        <div class="facts"><span class="tag">Unicode</span><span class="tag">Utility</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="sec-head">
+      <span class="label">Web &amp; AI</span>
+      <h2>Web apps and AI tools</h2>
+    </div>
+    <div class="list">
+      <article class="app">
+        <h3>Caption Behind Subject engine</h3>
+        <p>AI video pipeline that places animated captions behind the speaker: person segmentation, a three-layer alpha composite with feathered edges, SRT timing and two motion templates. Built as R&amp;D for a client.</p>
+        <div class="facts"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">FFmpeg</span></div>
+      </article>
+      <article class="app">
+        <h3>TrendScope</h3>
+        <p>YouTube trends dashboard: live trending videos, engagement and momentum scores, a map view, bookmarks, Google sign-in and an admin panel, with hourly updates by cron.</p>
+        <div class="facts"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MySQL</span><span class="tag">Chart.js</span><span class="tag">Leaflet</span></div>
+      </article>
+      <article class="app">
+        <h3>E-commerce shop</h3>
+        <p>Online store with product listing, cart, checkout, user accounts and an admin area, on a separate frontend and backend.</p>
+        <div class="facts"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">REST API</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head">
+      <span class="label">Experience</span>
+      <h2>Experience &amp; education</h2>
+    </div>
+    <div class="timeline">
+      <div class="entry">
+        <span class="when">Oct 2026 – present</span>
+        <div><h3>Full-Stack Developer (contract) · Bolti AI</h3>
+        <p>Own the web app, cloud infrastructure and caption template work for an AI video-captioning SaaS. Moved exports to AWS Lambda, added a job queue and CDN, shipped editor features and wrote the full technical handover.</p></div>
+      </div>
+      <div class="entry">
+        <span class="when">2026 – present</span>
+        <div><h3>Founder &amp; Lead Developer · DUODEVS</h3>
+        <p>Software studio in Sargodha building Android apps, web apps, websites and CRM tools for local and international clients. Built 10+ apps and games and the studio website.</p></div>
+      </div>
+      <div class="entry">
+        <span class="when">In progress</span>
+        <div><h3>Bachelor's in Information Technology</h3>
+        <p>Currently pursuing my IT degree alongside client and studio work.</p></div>
+      </div>
+      <div class="entry">
+        <span class="when">2026 – present</span>
+        <div><h3>Video producer &amp; 3D artist · own channels</h3>
+        <p>Run two YouTube channels (animated Shorts and book summaries) and make spec videos, all produced with code-driven animation, Blender and FFmpeg. Also built Wrecking Crew, a 50-level Unity demolition game.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="label">Toolkit</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skills">
+      <div><h3>Mobile</h3><div class="tags"><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Jetpack Compose</span><span class="tag">Android SDK</span><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">Play Console</span></div></div>
+      <div><h3>Web &amp; backend</h3><div class="tags"><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Drizzle</span><span class="tag">Stripe</span></div></div>
+      <div><h3>Cloud &amp; ops</h3><div class="tags"><span class="tag">AWS EC2</span><span class="tag">Lambda</span><span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">Nginx</span><span class="tag">PM2</span><span class="tag">GitHub</span></div></div>
+      <div><h3>Video &amp; motion</h3><div class="tags"><span class="tag">Python</span><span class="tag">skia</span><span class="tag">FFmpeg</span><span class="tag">OpenCV</span><span class="tag">Sound design</span><span class="tag">TTS voice-over</span></div></div>
+      <div><h3>3D &amp; games</h3><div class="tags"><span class="tag">Blender (Python)</span><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">Unreal Engine 5</span><span class="tag">GLB export</span></div></div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div>
+      <span class="label">Contact</span>
+      <h2 style="margin-top:10px">Have a product to build?</h2>
+    </div>
+    <div class="contact-list">
+      <span>abdulqayyum8144@gmail.com</span>
+      <span>duodevss.netlify.app</span>
+      <span>Sargodha, Punjab, Pakistan</span>
+    </div>
+  </section>
+
+  <footer>© 2026 Abdul Qayyum · DUODEVS</footer>
+</div>
+
+<script>
+document.getElementById('copy-email').addEventListener('click', function () {
+  var out = document.getElementById('copied');
+  var email = 'abdulqayyum8144@gmail.com';
+  navigator.clipboard.writeText(email).then(function () {
+    out.textContent = 'Copied ' + email;
+  }).catch(function () {
+    out.textContent = email;
+  });
+});
+</script>
