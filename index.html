@@ -1,177 +1,224 @@
+<meta charset="utf-8">
 <title>Abdul Qayyum Portfolio</title>
-<meta name="claude:search" content="A plain black-and-white developer portfolio for a full-stack and Android developer. It shows a client case study with an architecture diagram, playable video samples (documentary, animated explainer, 3D montage, animated Shorts), 3D game and city renders, a grid of Android apps, web and AI tools, experience, education, skills and contact details. Minimal Western-style personal website, similar to a developer resume site.">
+<meta name="claude:search" content="A 3D developer portfolio on a slate background with a sky-blue accent: an animated 3D particle sphere and floating shapes behind the hero, a tilted 3D work collage, and cards that tilt toward the mouse. It shows a work collage, a client case study with an architecture diagram, playable video samples and a YouTube Shorts channel card, three 3D and game projects, Android apps, web and AI tools, experience beside skills, and contact details. Personal website, similar to a developer resume site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* VOICE: plain, Western, résumé-like. IDEA: a printed developer CV turned into a page.
-   PICTURE: the case-study diagram and real app icons. COLOUR: black on white, greys only.
-   TYPE: Inter throughout. LAYOUT: one centred column, thin rules between sections. */
-:root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --ink: #111111;
-  --muted: #5f5f5f;
-  --line: #e3e3e3;
-  --accent: #111111;
-  --accent-soft: #f2f2f2;
-  --code: #333333;
-  --display: "Inter", "Segoe UI", system-ui, sans-serif;
-  --body: "Inter", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #111111; --surface: #111111; --ink: #ededed; --muted: #a0a0a0; --line: #2a2a2a;
-  --accent: #ededed; --accent-soft: #1d1d1d; --code: #c8c8c8; color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #111111; --surface: #111111; --ink: #ededed; --muted: #a0a0a0; --line: #2a2a2a;
-  --accent: #ededed; --accent-soft: #1d1d1d; --code: #c8c8c8; color-scheme: dark; }
+/* Modern restyle: white ground, grey panels, cobalt accent, Schibsted Grotesk. Hero picture = collage of real work. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;
+  --bg:#111827;--panel:#1a2333;--ink:#f3f4f6;--muted:#9ca3af;--line:#2b3546;--accent:#60a5fa;
+  --accent-soft:#1e3a5f;--night:#0d1320;--code:#d1d5db;
+  --display:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--body:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--body);overflow-x:clip}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.18rem;font-weight:700}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.label{font-size:.95rem;font-weight:600;color:var(--accent)}
+.mono{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:26px;max-width:64ch}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.sub-head{display:flex;flex-direction:column;gap:6px;margin:52px 0 18px;max-width:64ch}
+.sub-head p{color:var(--muted)}
 
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
-.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-section { padding-block: 56px; border-top: 1px solid var(--line); }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1; }
-h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 700; }
-h3 { font-size: 1.15rem; font-weight: 700; }
-p { margin: 0; }
-.label { font-size: .9rem; color: var(--muted); }
-.mono { font-family: var(--mono); font-size: .8rem; color: var(--code); }
-.sec-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; max-width: 62ch; }
-.sec-head p { color: var(--muted); }
-a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+/* Top bar */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;min-height:62px}
+.logo{font:800 1.15rem var(--display);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.85rem}
+.nav{display:flex;gap:4px 22px;margin-left:auto;font-size:.95rem;font-weight:500;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--muted);padding:6px 0}
+.nav a:hover{color:var(--ink)}
+.btn{font:600 .95rem var(--body);border-radius:999px;padding:12px 22px;min-height:44px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 
 /* Hero */
-.hero { padding-block: 64px 48px; display: grid; grid-template-columns: 1fr; gap: 40px; max-width: 760px; }
-.who { display: flex; align-items: center; gap: 14px; }
-.avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); flex: none; }
-.hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: -.02em; }
-.hero h1 span { color: var(--ink); }
-.hero .role { font-family: var(--display); font-size: clamp(1.15rem, 2.2vw, 1.45rem); font-weight: 500; margin-top: 14px; }
-.hero .lede { color: var(--muted); margin-top: 16px; max-width: 54ch; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.btn { font: 500 .95rem var(--body); border-radius: 8px; padding: 10px 18px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-.btn:hover { transform: translateY(-1px); }
-.nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px; font-size: .92rem; }
-.nav a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
-.nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
-
-/* Video and gallery */
-.videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.vid { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.vid video, .shot img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); background: var(--accent-soft); }
-.vid p, .shot p { color: var(--muted); font-size: .92rem; }
-.vid .meta { font-family: var(--mono); font-size: .74rem; color: var(--muted); }
-.vid video { aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
-.shorts-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; margin-top: 44px; }
-.shorts-row .sub-head { margin: 0; }
-.shorts { display: grid; grid-template-columns: repeat(3, 150px); gap: 12px; }
-.shorts video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: #000; }
-.sub-head { display: flex; flex-direction: column; gap: 6px; margin: 44px 0 18px; max-width: 62ch; }
-.sub-head p { color: var(--muted); }
-.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.shot { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.shot img { aspect-ratio: 16 / 9; object-fit: cover; }
-.channel { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 44px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; max-width: 760px; }
-.channel img { width: 150px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; display: block; }
-.channel h3 { margin: 4px 0 6px; }
-.channel p { color: var(--muted); margin: 0 0 14px; }
-.list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,80px) clamp(28px,4vw,48px)}
+.where{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:500;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.where b{width:8px;height:8px;border-radius:50%;background:#2fa36b}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5rem);font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:20px}
+.hero .role{font-size:clamp(1.15rem,2vw,1.4rem);font-weight:600;margin-top:16px;color:var(--accent)}
+.hero .lede{color:var(--muted);margin-top:16px;max-width:52ch;font-size:1.06rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+#copied{color:var(--accent);font-size:.9rem;min-height:1.4em;margin-top:8px}
+.collage{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;aspect-ratio:1.12}
+.collage figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(14,17,22,.45)}
+.collage img{width:100%;height:100%;object-fit:cover;display:block}
+.collage figcaption{position:absolute;left:10px;bottom:10px;background:rgba(14,17,22,.78);color:#fff;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px}
+.collage .big{grid-row:span 2}
+.collage .tile{background:var(--accent);display:flex;align-items:center;gap:14px;padding:16px;border:0}
+.collage .tile img{width:64px;height:64px;border-radius:16px;flex:none}
+.collage .tile b{display:block;color:#fff;font-size:1.05rem}
+.collage .tile span{color:#dbe6ff;font-size:.85rem}
+.collage .wide{grid-column:span 2}
 
 /* Numbers */
-.counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.counts div { padding: 20px 22px; border-right: 1px solid var(--line); }
-.counts div:last-child { border-right: 0; }
-.counts b { display: block; font-family: var(--display); font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.counts span { color: var(--muted); font-size: .9rem; }
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.counts div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.counts b{display:block;font:800 clamp(2rem,3.6vw,2.8rem)/1 var(--display);letter-spacing:-.03em;color:var(--accent);margin-bottom:8px}
+.counts span{color:var(--muted);font-size:.95rem}
 
-/* Case study */
-.case { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-.case > * { min-width: 0; }
-.case ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; }
-.case li::marker { color: var(--accent); }
-.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; overflow-x: auto; }
-.diagram svg { width: 100%; min-width: 440px; height: auto; display: block; }
-.diagram text { font-family: var(--mono); font-size: 11px; fill: var(--ink); }
-.diagram .sub { fill: var(--muted); font-size: 10px; }
-.diagram rect.box { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; }
-.diagram rect.hot { fill: var(--accent-soft); stroke: var(--accent); }
-.diagram path { stroke: var(--muted); stroke-width: 1.3; fill: none; }
-.diagram path.hot { stroke: var(--accent); stroke-dasharray: 4 3; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-.tag { font-family: var(--mono); font-size: .72rem; padding: 3px 8px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); color: var(--code); }
+/* Night band for the case study */
+#work{background:var(--night);border-block:1px solid var(--line);color:#eef1f5;margin-top:clamp(40px,5vw,72px);margin-inline:calc(50% - 50vw);padding-inline:max(5vw,16px);border-radius:0}
+#work>*{max-width:1240px;margin-inline:auto}
+#work .sec-head p,#work .case li{color:#c3cad6}
+#work .sec-head p{max-width:64ch}
+#work .label{color:#60a5fa}
+#work b{color:#fff}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.case ul{margin:0;padding-left:18px;display:grid;gap:12px}
+.case li::marker{color:#60a5fa}
+.diagram{background:#1a2333;border:1px solid #2b3546;border-radius:18px;padding:20px;overflow-x:auto}
+.diagram svg{width:100%;min-width:440px;height:auto;display:block}
+.diagram text{font-family:var(--mono);font-size:11px;fill:#eef1f5}
+.diagram .sub{fill:#a3abb8;font-size:10px}
+.diagram rect.box{fill:#0d1320;stroke:#34405a;stroke-width:1.2}
+.diagram rect.hot{fill:#16264a;stroke:#60a5fa}
+.diagram path{stroke:#7d8796;stroke-width:1.3;fill:none}
+.diagram path.hot{stroke:#60a5fa;stroke-dasharray:4 3}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-family:var(--mono);font-size:.74rem;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--code)}
+#work .tag{background:#1a2333;border-color:#2b3546;color:#d3d9e3}
 
-/* Apps */
-.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.app { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.app-top { display: flex; gap: 14px; align-items: center; }
-.app img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
-.app-top div { min-width: 0; }
-.app .mono { display: block; overflow-wrap: anywhere; }
-.app p { color: var(--muted); font-size: .92rem; }
-.app .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-.app.feature { grid-column: span 2; flex-direction: row; gap: 20px; align-items: stretch; }
-.app.feature img { width: 120px; height: 120px; border-radius: 22px; }
-.app.feature .body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+/* Cards */
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vid,.app,.shot{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.vid{display:flex;flex-direction:column;gap:8px;padding:10px 10px 18px}
+.vid h3,.vid .meta,.vid p{padding-inline:8px}
+.vid video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;display:block;border-radius:12px}
+.vid h3{margin-top:8px}
+.vid .meta{font-size:.82rem;color:var(--accent);font-weight:600}
+.vid p,.shot p{color:var(--muted);font-size:.94rem}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shot{display:flex;flex-direction:column;gap:8px;padding:8px;overflow:hidden}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:12px}
+.shot p{padding:0 8px 6px;font-weight:500}
+.channel{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;padding:18px;background:var(--accent);color:#fff;border-radius:18px}
+.channel img{width:96px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block}
+.channel .label{color:#dbe6ff}
+.channel h3{font-size:1.5rem;font-weight:800;margin:4px 0 6px}
+.channel p{color:#e6edff;margin:0 0 14px;font-size:.92rem}
+.channel .btn{background:#fff;color:var(--accent);border-color:#fff}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.app{padding:22px;display:flex;flex-direction:column;gap:12px}
+.app-top{display:flex;gap:14px;align-items:center}
+.app img{width:56px;height:56px;border-radius:14px;flex:none}
+.app .mono{display:block;overflow-wrap:anywhere}
+.app p{color:var(--muted);font-size:.94rem}
+.app .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.app.feature{grid-column:span 2;flex-direction:row;gap:22px}
+.app.feature img{width:120px;height:120px;border-radius:26px}
+.app.feature .body{display:flex;flex-direction:column;gap:10px}
 
-/* Studio + experience */
-.timeline { display: grid; gap: 0; }
-.entry { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding-block: 22px; border-bottom: 1px solid var(--line); }
-.entry:last-child { border-bottom: 0; }
-.entry .when { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
-.entry p { color: var(--muted); margin-top: 6px; max-width: 64ch; }
+/* Experience, skills, contact */
+.timeline{display:grid;gap:12px}
+.entry{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.entry .when{font-size:.9rem;font-weight:600;color:var(--accent)}
+.entry p{color:var(--muted);margin-top:6px;max-width:66ch}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.skills>div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.skills h3{font-size:1rem;margin-bottom:12px}
+.skills .tags{margin-top:0}
+#contact{background:var(--accent);color:#fff;margin-inline:calc(50% - 50vw);padding-inline:max(5vw,16px)}
+#contact>*{max-width:1240px;margin-inline:auto}
+.contact{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:end}
+.contact h2{font-size:clamp(2.2rem,5.5vw,4rem)}
+.contact .label,.contact p{color:#dbe6ff}
+.contact-list{display:grid;gap:8px;font-size:1rem;font-weight:500}
+.contact-list span{user-select:all}
+.contact .btn{background:#fff;color:var(--accent);border-color:#fff}
+footer{padding-block:24px 40px;color:var(--muted);font-size:.85rem}
 
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
-.skills h3 { font-size: 1rem; margin-bottom: 10px; }
-.skills .tags { margin-top: 0; }
 
-.contact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end; }
-.contact h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
-.contact-list { display: grid; gap: 6px; font-family: var(--mono); font-size: .9rem; }
-.contact-list span { user-select: all; }
-footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
-#copied { color: var(--accent); font-size: .85rem; min-height: 1.2em; }
+.work3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.work3 article{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.work3 img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.work3 article>div{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.work3 p{color:var(--muted);font-size:.94rem}
+.work3 .tags{margin-top:auto;padding-top:6px}
+.split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+.split .skills{grid-template-columns:1fr;gap:10px}
+.split h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.entry{grid-template-columns:1fr !important;gap:4px !important;padding:18px !important}
 
-@media (max-width: 860px) {
-  .hero, .case { grid-template-columns: 1fr; }
-  .apps, .gallery, .list, .videos { grid-template-columns: 1fr 1fr; }
-  .counts { grid-template-columns: 1fr 1fr; }
-  .counts div:nth-child(2) { border-right: 0; }
-  .counts div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+.hero{position:relative;isolation:isolate}
+#scene{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;display:block;pointer-events:none}
+
+.collage{transform:perspective(1400px) rotateY(-14deg) rotateX(7deg);transform-style:preserve-3d}
+.collage figure{box-shadow:0 30px 60px -28px rgba(0,0,0,.8)}
+.collage .big{transform:translateZ(40px)}
+.collage .tile{transform:translateZ(70px)}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.counts div,.vid,.app,.work3 article,.entry,.skills>div{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -26px rgba(0,0,0,.85)}
+.btn.accent,.channel,#contact{background:linear-gradient(135deg,#60a5fa,#3b82f6)}
+.btn.accent{color:#0b1220;border-color:#60a5fa}
+@media (prefers-reduced-motion:no-preference){
+  .vid,.app,.shot,.btn,.collage figure{transition:transform .2s ease,box-shadow .2s ease}
+  .vid:hover,.app:hover,.shot:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(14,17,22,.5)}
+  .btn:hover{transform:translateY(-1px)}
 }
-@media (max-width: 560px) {
-  .apps, .videos, .gallery, .list { grid-template-columns: 1fr; }
-  .shorts-row { grid-template-columns: 1fr; gap: 16px; }
-  .shorts { grid-template-columns: repeat(3, minmax(0, 120px)); gap: 8px; }
-  .app.feature { grid-column: auto; flex-direction: column; }
-  .app.feature img { width: 72px; height: 72px; border-radius: 16px; }
-  .entry { grid-template-columns: 1fr; gap: 4px; }
+@media (max-width:920px){
+  .hero,.case{grid-template-columns:minmax(0,1fr)}
+  .apps,.gallery,.list,.videos,.work3{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .counts{grid-template-columns:1fr 1fr}
+  .bar .btn{display:none}
+  .collage{transform:none}
 }
-@media (prefers-reduced-motion: no-preference) {
-  .btn { transition: transform .15s ease; }
+@media (max-width:600px){
+  .apps,.videos,.gallery,.list,.work3{grid-template-columns:1fr}
+  .app.feature{grid-column:auto;flex-direction:column}
+  .app.feature img{width:72px;height:72px;border-radius:18px}
+  .entry{grid-template-columns:1fr;gap:4px}
+  .channel{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px}
+  .channel img{width:96px}
+  .collage{aspect-ratio:auto;grid-template-rows:repeat(3,120px)}
+  .nav{display:none}
 }
 </style>
 
-<div class="wrap">
+<header class="bar"><div class="wrap">
+  <a class="logo" href="#top"><i>AQ</i>Abdul Qayyum</a>
+  <nav class="nav" aria-label="Sections"><a href="#work">Case study</a><a href="#video">Video</a><a href="#worlds">3D &amp; games</a><a href="#apps">Apps</a><a href="#tools">Web &amp; AI</a><a href="#experience">Experience</a></nav>
+  <a class="btn accent" href="#contact">Hire me</a>
+</div></header>
+
+<div class="wrap" id="top">
 
   <header class="hero">
+    <canvas id="scene" aria-hidden="true"></canvas>
     <div>
-      <div class="who"><span class="label">Sargodha, Pakistan · remote worldwide</span></div>
-      <h1 style="margin-top:16px">Abdul <span>Qayyum</span></h1>
+      <span class="where"><b></b>Sargodha, Pakistan · available for remote work</span>
+      <h1>Abdul Qayyum</h1>
       <p class="role">Full-stack &amp; Android developer · 3D &amp; motion</p>
       <p class="lede">I build products end to end: the Android app, the web app behind it, the cloud it runs on, and the Play Store release. I also make animated videos, 3D worlds and games, mostly generated in code with Python, Blender and Unity. Right now I keep a production AI captioning SaaS fast and stable on AWS, and run DUODEVS, my own app studio.</p>
-      <nav class="nav" aria-label="Sections"><a href="#work">Case study</a><a href="#video">Video &amp; motion</a><a href="#worlds">3D &amp; games</a><a href="#apps">Apps</a><a href="#tools">Web &amp; AI</a><a href="#experience">Experience</a></nav>
       <div class="hero-actions">
-        <button class="btn" id="copy-email" type="button">Copy email</button>
+        <button class="btn accent" id="copy-email" type="button">Copy email</button>
         <a class="btn ghost" href="#work">See the work</a>
       </div>
       <p id="copied" aria-live="polite"></p>
     </div>
+    <div class="collage" aria-label="Selected work">
+      <figure class="big"><img src="media/paw-shelter.jpg" alt="Paw Shelter 3D browser game"><figcaption>Paw Shelter · 3D web game</figcaption></figure>
+      <figure><img src="media/vox-boarding.jpg" alt="Editorial explainer video frame"><figcaption>Explainer video</figcaption></figure>
+      <figure><img src="media/city-downtown.jpg" alt="Generated 3D city"><figcaption>3D city in code</figcaption></figure>
+      <figure class="tile wide"><img src="icons/nitroapex.png" alt="Nitro Apex icon"><div><b>Nitro Apex</b><span>3D racing game for Android · Unity</span></div></figure>
+    </div>
   </header>
 
-  <div class="counts" style="margin-bottom:56px">
+  <div class="counts">
     <div><b>15+</b><span>Android apps &amp; games built</span></div>
     <div><b>7K+</b><span>views on my animated Shorts channel</span></div>
     <div><b>12</b><span>production releases in one week</span></div>
@@ -260,9 +307,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
         <span class="meta">16:9 · 1080p · first 40 s of 72 s</span>
         <p>The 1720 South Sea Bubble: hook, title card, animated map and a live price chart, with sound design mastered for YouTube.</p>
       </div>
-    </div>
-
-    <div class="channel">
+    <div class="channel" style="grid-template-columns:1fr;align-content:center">
       <img src="media/short-car.jpg" alt="Waitt, Whatt Short: escaping a sinking car">
       <div>
         <span class="label">My YouTube channel</span>
@@ -271,37 +316,20 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
         <a class="btn" href="https://www.youtube.com/@waittwhat23" target="_blank" rel="noopener">Watch on YouTube</a>
       </div>
     </div>
+    </div>
   </section>
 
   <section id="worlds">
     <div class="sec-head">
       <span class="label">3D &amp; games</span>
-      <h2>3D worlds and game levels</h2>
-      <p>Game-ready environments built for mobile budgets, from a browser game to an open-world city.</p>
+      <h2>3D worlds and games</h2>
     </div>
-    <div class="sub-head" style="margin-top:0">
-      <h3>Paw Shelter</h3>
-      <p>Casual 3D browser game in the .io style: rescue animals, bathe, groom and treat them across shelter stations, then find them homes. Built with Three.js and Vite, playable with keyboard or touch.</p>
+    <div class="work3">
+      <article><img src="media/paw-shelter.jpg" alt="Paw Shelter 3D browser game"><div><h3>Paw Shelter</h3><p>Casual .io-style 3D browser game: rescue animals, bathe, groom and treat them, then find them homes. Keyboard or touch.</p><div class="tags"><span class="tag">Three.js</span><span class="tag">Vite</span><span class="tag">JavaScript</span></div></div></article>
+      <article><img src="media/skyline-docks.jpg" alt="Skyline Parkour floating island course"><div><h3>Skyline Parkour</h3><p>Competitive 3D parkour game for Android with floating-island courses, built for 60 fps on mid-range phones and shipped as a signed APK.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">C#</span></div></div></article>
+      <article><img src="media/city-downtown.jpg" alt="Generated 3D city downtown"><div><h3>Open-world city map</h3><p>A 1.8 km city generated by Python in Blender: walk-in towers, 12 international districts, trees and physics colliders, exported as GLB.</p><div class="tags"><span class="tag">Python</span><span class="tag">Blender</span><span class="tag">GLB</span></div></div></article>
     </div>
-    <img src="media/paw-shelter.jpg" alt="Paw Shelter title screen over the 3D shelter map" style="width:100%;max-width:760px;height:auto;display:block;border-radius:10px;border:1px solid var(--line)">
-    <div class="sub-head">
-      <h3>Skyline Parkour</h3>
-      <p>Competitive 3D parkour game for Android. Floating-island courses (Skyline Docks, Clockwork Spire) modelled in Blender, built in Unity and exported as a signed APK, planned for 60 fps on mid-range phones.</p>
-    </div>
-    <div class="gallery">
-      <div class="shot"><img src="media/skyline-docks.jpg" alt="Skyline Docks course render"><p>Course 1 render</p></div>
-      <div class="shot"><img src="media/skyline-spire.jpg" alt="Clockwork Spire course render"><p>Course 2 render</p></div>
-      <div class="shot"><img src="media/skyline-unity.jpg" alt="Skyline Parkour in-game view in Unity"><p>In-game view</p></div>
-    </div>
-    <div class="sub-head">
-      <h3>Open-world city map</h3>
-      <p>A 1.8 km city generated entirely by Python in Blender: downtown towers with walk-in lobbies, furnished houses, 12 international districts, natural trees and physics colliders on every object. Exported as GLB for Unity, Unreal or Godot.</p>
-    </div>
-    <div class="gallery">
-      <div class="shot"><img src="media/city-downtown.jpg" alt="Downtown aerial view of the generated city"><p>Downtown</p></div>
-      <div class="shot"><img src="media/city-japan.jpg" alt="Japanese district with pagoda and torii gate"><p>Japanese district</p></div>
-      <div class="shot"><img src="media/city-souk.jpg" alt="Arabic souk district with domes"><p>Arabic souk</p></div>
-    </div>  </section>
+  </section>
 
   <section id="apps">
     <div class="sec-head">
@@ -386,11 +414,10 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
   </section>
 
   <section id="experience">
-    <div class="sec-head">
-      <span class="label">Experience</span>
-      <h2>Experience &amp; education</h2>
-    </div>
-    <div class="timeline">
+    <div class="split">
+      <div>
+        <div class="sec-head"><span class="label">Experience</span><h2>Experience &amp; education</h2></div>
+        <div class="timeline">
       <div class="entry">
         <span class="when">Oct 2026 – present</span>
         <div><h3>Full-Stack Developer (contract) · Bolti AI</h3>
@@ -409,40 +436,90 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
       <div class="entry">
         <span class="when">2026 – present</span>
         <div><h3>Video producer &amp; 3D artist · own channels</h3>
-        <p>Run two YouTube channels (animated Shorts and book summaries) and make spec videos, all produced with code-driven animation, Blender and FFmpeg. Also built Wrecking Crew, a 50-level Unity demolition game.</p></div>
+        <p>Run the Waitt, Whatt animated Shorts channel (7K+ views) and make explainer and documentary samples, all produced with code-driven animation, Blender and FFmpeg. Also built Wrecking Crew, a 50-level Unity demolition game.</p></div>
       </div>
     </div>
-  </section>
-
-  <section>
-    <div class="sec-head">
-      <span class="label">Toolkit</span>
-      <h2>What I work with</h2>
-    </div>
-    <div class="skills">
+      </div>
+      <div>
+        <div class="sec-head"><span class="label">Toolkit</span><h2>What I work with</h2></div>
+        <div class="skills">
       <div><h3>Mobile</h3><div class="tags"><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Jetpack Compose</span><span class="tag">Android SDK</span><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">Play Console</span></div></div>
       <div><h3>Web &amp; backend</h3><div class="tags"><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Drizzle</span><span class="tag">Stripe</span></div></div>
       <div><h3>Cloud &amp; ops</h3><div class="tags"><span class="tag">AWS EC2</span><span class="tag">Lambda</span><span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">Nginx</span><span class="tag">PM2</span><span class="tag">GitHub</span></div></div>
       <div><h3>Video &amp; motion</h3><div class="tags"><span class="tag">Python</span><span class="tag">skia</span><span class="tag">FFmpeg</span><span class="tag">OpenCV</span><span class="tag">Sound design</span><span class="tag">TTS voice-over</span></div></div>
       <div><h3>3D &amp; games</h3><div class="tags"><span class="tag">Blender (Python)</span><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">Unreal Engine 5</span><span class="tag">GLB export</span></div></div>
     </div>
+      </div>
+    </div>
   </section>
 
-  <section class="contact">
+  <section id="contact">
+   <div class="contact">
     <div>
       <span class="label">Contact</span>
       <h2 style="margin-top:10px">Have a product to build?</h2>
+      <a class="btn" href="mailto:abdulqayyum8144@gmail.com" style="margin-top:22px">Email me</a>
     </div>
     <div class="contact-list">
       <span>abdulqayyum8144@gmail.com</span>
       <span>duodevss.netlify.app</span>
       <span>Sargodha, Punjab, Pakistan</span>
     </div>
+   </div>
   </section>
 
   <footer>© 2026 Abdul Qayyum · DUODEVS</footer>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const cv=document.getElementById('scene');
+if(window.THREE&&cv){
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(45,1,.1,100);
+  cam.position.set(0,0,9);
+  const grp=new THREE.Group(); sc.add(grp);
+  const N=2600,pos=new Float32Array(N*3),R=3.7;
+  for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,rr=Math.sqrt(1-y*y),th=i*2.39996;pos[i*3]=Math.cos(th)*rr*R;pos[i*3+1]=y*R;pos[i*3+2]=Math.sin(th)*rr*R}
+  const pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  grp.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x60a5fa,size:.035,transparent:true,opacity:.85})));
+  grp.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.3,1)),new THREE.LineBasicMaterial({color:0x93c5fd,transparent:true,opacity:.35})));
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.05,0),new THREE.MeshStandardMaterial({color:0x3b82f6,metalness:.4,roughness:.25,flatShading:true}));
+  grp.add(core);
+  const shapes=[];
+  [[new THREE.BoxGeometry(.45,.45,.45),[1,2.9,1.2]],[new THREE.TorusGeometry(.35,.12,16,40),[5.6,-2.4,1]],[new THREE.OctahedronGeometry(.4),[6,2.5,.4]],[new THREE.BoxGeometry(.32,.6,.06),[1.4,-3,1.4]],[new THREE.IcosahedronGeometry(.3,0),[6.4,.2,.2]]].forEach(([g,p],i)=>{
+    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:i%2?0x93c5fd:0xe5e7eb,metalness:.3,roughness:.35,flatShading:true}));
+    m.position.set(...p); m.userData.p=p; sc.add(m); shapes.push(m)});
+  sc.add(new THREE.AmbientLight(0xffffff,.45));
+  const dl=new THREE.DirectionalLight(0xffffff,1.1); dl.position.set(4,5,6); sc.add(dl);
+  const bl=new THREE.PointLight(0x60a5fa,1.4,20); bl.position.set(-4,-2,3); sc.add(bl);
+  let mx=0,my=0,vis=true,t0=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight; if(!w||!h)return; r.setSize(w,h,false); cam.aspect=w/h;
+    grp.position.x=w>920?2.9:0; grp.position.y=w>920?0:1.6; shapes.forEach(m=>m.visible=w>920); cam.updateProjectionMatrix()};
+  const ro=new ResizeObserver(size); ro.observe(cv); size();
+  const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting}); io.observe(cv);
+  const draw=t=>{
+    t0=t*.001;
+    grp.rotation.y=t0*.15+mx*.6; grp.rotation.x=my*.4;
+    core.rotation.x=t0*.4; core.rotation.y=t0*.3;
+    shapes.forEach((m,i)=>{m.rotation.x=t0*(.5+i*.1);m.rotation.y=t0*(.4+i*.1);m.position.y=m.userData.p[1]+Math.sin(t0+i)*.15});
+    r.render(sc,cam)};
+  if(still){draw(0)}else{const loop=t=>{if(vis)draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+if(matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches){
+  document.querySelectorAll('.vid,.app,.work3 article,.counts div').forEach(el=>{
+    el.classList.add('tilt');
+    el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+      el.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg) translateY(-3px)`});
+    el.addEventListener('pointerleave',()=>{el.style.transform=''});
+  });
+}
+}
+</script>
 <script>
 document.getElementById('copy-email').addEventListener('click', function () {
   var out = document.getElementById('copied');
