@@ -59,19 +59,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* Video and gallery */
-.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .vid { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .vid video, .shot img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); background: var(--accent-soft); }
 .vid p, .shot p { color: var(--muted); font-size: .92rem; }
 .vid .meta { font-family: var(--mono); font-size: .74rem; color: var(--muted); }
 .vid video { aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
-.shorts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 620px; }
-.shorts video { aspect-ratio: 9 / 16; object-fit: cover; }
+.shorts-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; margin-top: 44px; }
+.shorts-row .sub-head { margin: 0; }
+.shorts { display: grid; grid-template-columns: repeat(3, 150px); gap: 12px; }
+.shorts video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: #000; }
 .sub-head { display: flex; flex-direction: column; gap: 6px; margin: 44px 0 18px; max-width: 62ch; }
 .sub-head p { color: var(--muted); }
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .shot { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .shot img { aspect-ratio: 16 / 9; object-fit: cover; }
+.channel { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 44px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; max-width: 760px; }
+.channel img { width: 150px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; display: block; }
+.channel h3 { margin: 4px 0 6px; }
+.channel p { color: var(--muted); margin: 0 0 14px; }
 .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
 /* Numbers */
@@ -130,14 +136,15 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
 
 @media (max-width: 860px) {
   .hero, .case { grid-template-columns: 1fr; }
-  .apps, .gallery, .list { grid-template-columns: 1fr 1fr; }
+  .apps, .gallery, .list, .videos { grid-template-columns: 1fr 1fr; }
   .counts { grid-template-columns: 1fr 1fr; }
   .counts div:nth-child(2) { border-right: 0; }
   .counts div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 560px) {
   .apps, .videos, .gallery, .list { grid-template-columns: 1fr; }
-  .shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .shorts-row { grid-template-columns: 1fr; gap: 16px; }
+  .shorts { grid-template-columns: repeat(3, minmax(0, 120px)); gap: 8px; }
   .app.feature { grid-column: auto; flex-direction: column; }
   .app.feature img { width: 72px; height: 72px; border-radius: 16px; }
   .entry { grid-template-columns: 1fr; gap: 4px; }
@@ -151,7 +158,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
 
   <header class="hero">
     <div>
-      <div class="who"><img class="avatar" src="photo.jpg" alt="Abdul Qayyum"><span class="label">Sargodha, Pakistan · remote worldwide</span></div>
+      <div class="who"><span class="label">Sargodha, Pakistan · remote worldwide</span></div>
       <h1 style="margin-top:16px">Abdul <span>Qayyum</span></h1>
       <p class="role">Full-stack &amp; Android developer · 3D &amp; motion</p>
       <p class="lede">I build products end to end: the Android app, the web app behind it, the cloud it runs on, and the Play Store release. I also make animated videos, 3D worlds and games, mostly generated in code with Python, Blender and Unity. Right now I keep a production AI captioning SaaS fast and stable on AWS, and run DUODEVS, my own app studio.</p>
@@ -166,7 +173,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
 
   <div class="counts" style="margin-bottom:56px">
     <div><b>15+</b><span>Android apps &amp; games built</span></div>
-    <div><b>10+</b><span>animated videos produced</span></div>
+    <div><b>7K+</b><span>views on my animated Shorts channel</span></div>
     <div><b>12</b><span>production releases in one week</span></div>
     <div><b>1.8 km</b><span>3D city generated in code</span></div>
   </div>
@@ -187,8 +194,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
         <li>Added CloudFront CDN delivery and 720p preview copies for smooth editor scrubbing, inside the AWS free tier.</li>
         <li>Shipped editor features: per-word styling menu, per-line motion templates and new animated caption templates.</li>
         <li>Shipped 12 production releases (v54 to v65) in one week, and published Android app updates (v1.44) to Google Play.</li>
-        <li>Added a spending cap on Lambda and fixed an export crash, so cloud costs stay predictable.</li>
-      </ul>
+        <li>Added a spending cap on Lambda and fixed an export crash, so cloud costs stay predictable.</li>      </ul>
       <div>
         <div class="diagram" role="img" aria-label="Export architecture: the editor posts a job to the Next.js app on EC2, which stores it in PostgreSQL and sends it to a Lambda worker. The worker reads the database through a TLS tunnel, renders with FFmpeg, uploads to S3, and the user downloads through CloudFront.">
           <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
@@ -221,53 +227,49 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
     <div class="sec-head">
       <span class="label">Video &amp; motion</span>
       <h2>Animated videos, made in code</h2>
-      <p>Every frame, transition and most of the sound below is generated with Python (skia, Blender, NumPy) and finished in FFmpeg. Narration uses an AI neural voice. Archival art is public domain and credited on screen.</p>
+      <p>A few samples in different styles. Every frame, transition and most of the sound is generated with Python (skia, Blender, NumPy) and finished in FFmpeg. Narration uses an AI neural voice. More are on my YouTube channel below.</p>
     </div>
     <div class="videos">
+      <div class="vid">
+        <video controls preload="none" playsinline poster="media/vox-boarding.jpg" src="media/vox-boarding.mp4"></video>
+        <h3>Editorial explainer: airline boarding</h3>
+        <span class="meta">16:9 · 1080p · 74 s</span>
+        <p>Paper-card collage style with torn photos, highlighter reveals and an animated bar chart racing five boarding methods, timed word by word to the narration.</p>
+      </div>
+      <div class="vid">
+        <video controls preload="none" playsinline poster="media/vox-tibet.jpg" src="media/vox-tibet.mp4"></video>
+        <h3>Map explainer: why planes avoid Tibet</h3>
+        <span class="meta">16:9 · 1080p · 66 s</span>
+        <p>Animated map, plateau outline and an altitude diagram showing why jets can't descend safely there, with labelled flight corridors.</p>
+      </div>
+      <div class="vid">
+        <video controls preload="none" playsinline poster="media/forged.jpg" src="media/forged.mp4"></video>
+        <h3>Documentary scene: forged paintings</h3>
+        <span class="meta">16:9 · 1080p · 30 s · edit test to a client brief</span>
+        <p>Spotlit gallery built from the supplied storyboard and voice-over: restored paintings, a perspective tracking shot, rolling sale-price graphics and burned-in subtitles.</p>
+      </div>
+      <div class="vid">
+        <video controls preload="none" playsinline poster="media/costco.jpg" src="media/costco.mp4"></video>
+        <h3>Whiteboard money explainer</h3>
+        <span class="meta">16:9 · 1080p · 57 s</span>
+        <p>How a warehouse retailer earns most of its profit from memberships: a newspaper-style chart, the real annual-report page with a highlighter wipe, and hand-drawn figures that pop in on the word.</p>
+      </div>
       <div class="vid">
         <video controls preload="none" playsinline poster="media/documentary.jpg" src="media/documentary.mp4"></video>
         <h3>Faceless documentary opening</h3>
         <span class="meta">16:9 · 1080p · first 40 s of 72 s</span>
         <p>The 1720 South Sea Bubble: hook, title card, animated map and a live price chart, with sound design mastered for YouTube.</p>
       </div>
-      <div class="vid">
-        <video controls preload="none" playsinline poster="media/explainer.jpg" src="media/explainer.mp4"></video>
-        <h3>2D animated explainer</h3>
-        <span class="meta">16:9 and 9:16 · 50 s</span>
-        <p>One idea from a self-help book in my own words, with eased motion, kinetic type timed to the voice and a rebuilt vertical cut.</p>
-      </div>
-      <div class="vid">
-        <video controls preload="none" playsinline poster="media/summer.jpg" src="media/summer.mp4"></video>
-        <h3>3D ambient montage</h3>
-        <span class="meta">4:5 · 34 s · Blender + Python</span>
-        <p>Six low-poly scenes of a summer town, each modelled, animated and lit by script, with its own generated soundscape.</p>
-      </div>
-      <div class="vid">
-        <img src="media/doc-thumb.jpg" alt="Documentary thumbnail: Even Newton fell for it" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)">
-        <h3>Thumbnails</h3>
-        <span class="meta">1280 × 720</span>
-        <p>Matching YouTube thumbnails designed with the same palette and type system as each video.</p>
-      </div>
     </div>
 
-    <div class="sub-head">
-      <h3>"Wait, Really?" animated Shorts channel</h3>
-      <p>My own YouTube Shorts channel: weird facts and survival science in about 30 seconds. Characters, sets, voice and sound effects are all built in Python.</p>
-    </div>
-    <div class="shorts">
-      <video controls preload="none" playsinline poster="media/short-rip.jpg" src="media/short-rip.mp4" aria-label="Short: escaping a rip current"></video>
-      <video controls preload="none" playsinline poster="media/short-car.jpg" src="media/short-car.mp4" aria-label="Short: escaping a sinking car"></video>
-      <video controls preload="none" playsinline poster="media/short-sleep.jpg" src="media/short-sleep.mp4" aria-label="Short: what happens if you stop sleeping"></video>
-    </div>
-
-    <div class="sub-head">
-      <h3>Booklight: book-summary channel</h3>
-      <p>Long-form animated summaries of personal-finance and self-help books, with script, voice, edit and three thumbnail options per video. Four books finished so far.</p>
-    </div>
-    <div class="gallery">
-      <div class="shot"><img src="media/book-psych.jpg" alt="Book summary thumbnail: janitor with 8 million versus Wall Street with zero"></div>
-      <div class="shot"><img src="media/book-zero.jpg" alt="Book summary thumbnail: age 30 versus age 85"></div>
-      <div class="shot"><img src="media/book-millionaire.jpg" alt="Book summary thumbnail: fake rich"></div>
+    <div class="channel">
+      <img src="media/short-car.jpg" alt="Waitt, Whatt Short: escaping a sinking car">
+      <div>
+        <span class="label">My YouTube channel</span>
+        <h3>Waitt, Whatt</h3>
+        <p>Animated Shorts on weird facts and survival science, about 30 seconds each. Characters, sets, voice and sound effects are all built in Python. 7K+ views so far.</p>
+        <a class="btn" href="https://www.youtube.com/@waittwhat23" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
     </div>
   </section>
 
@@ -275,9 +277,14 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
     <div class="sec-head">
       <span class="label">3D &amp; games</span>
       <h2>3D worlds and game levels</h2>
-      <p>Game-ready environments built for mobile budgets, from a parkour game to an open-world city.</p>
+      <p>Game-ready environments built for mobile budgets, from a browser game to an open-world city.</p>
     </div>
     <div class="sub-head" style="margin-top:0">
+      <h3>Paw Shelter</h3>
+      <p>Casual 3D browser game in the .io style: rescue animals, bathe, groom and treat them across shelter stations, then find them homes. Built with Three.js and Vite, playable with keyboard or touch.</p>
+    </div>
+    <img src="media/paw-shelter.jpg" alt="Paw Shelter title screen over the 3D shelter map" style="width:100%;max-width:760px;height:auto;display:block;border-radius:10px;border:1px solid var(--line)">
+    <div class="sub-head">
       <h3>Skyline Parkour</h3>
       <p>Competitive 3D parkour game for Android. Floating-island courses (Skyline Docks, Clockwork Spire) modelled in Blender, built in Unity and exported as a signed APK, planned for 60 fps on mid-range phones.</p>
     </div>
@@ -294,8 +301,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
       <div class="shot"><img src="media/city-downtown.jpg" alt="Downtown aerial view of the generated city"><p>Downtown</p></div>
       <div class="shot"><img src="media/city-japan.jpg" alt="Japanese district with pagoda and torii gate"><p>Japanese district</p></div>
       <div class="shot"><img src="media/city-souk.jpg" alt="Arabic souk district with domes"><p>Arabic souk</p></div>
-    </div>
-  </section>
+    </div>  </section>
 
   <section id="apps">
     <div class="sec-head">
@@ -307,9 +313,9 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
       <article class="app feature">
         <img src="icons/nitroapex.png" alt="Nitro Apex icon">
         <div class="body">
-          <div><h3>Nitro Apex</h3><span class="mono">com.nitroapex.racing · v1.0.7</span></div>
-          <p>3D street racing for phones: 14 cars, 12 city circuits from Monaco to Tokyo, a 20-event career, a weekly event every Monday, paint and performance upgrades, and in-app purchases. Now being ported to Unity.</p>
-          <div class="facts"><span class="tag">Kotlin</span><span class="tag">3D</span><span class="tag">Play Billing</span><span class="tag">Unity</span></div>
+          <div><h3>Nitro Apex</h3><span class="mono">com.nitroapex.racing · v2.1.0 (Unity)</span></div>
+          <p>3D street racing for phones: 14 cars, 12 city circuits from Monaco to Tokyo, a 20-event career, a weekly event every Monday, paint and performance upgrades, and in-app purchases. Rebuilt in Unity for v2: Blender-built maps such as Istanbul at sunset, layered engine audio that blends with the revs, fairer rival AI and a 28-day reward streak.</p>
+          <div class="facts"><span class="tag">Kotlin</span><span class="tag">3D</span><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">Play Billing</span></div>
         </div>
       </article>
       <article class="app">
@@ -362,6 +368,11 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
         <div class="facts"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">FFmpeg</span></div>
       </article>
       <article class="app">
+        <h3>AI Interview Trainer</h3>
+        <p>Android app for mock job interviews: AI asks role-specific questions by chat or voice, scores each answer with what went well and what to improve, and tracks progress over time. Built as my university project on the free Gemini API.</p>
+        <div class="facts"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Gemini API</span><span class="tag">Speech-to-text</span></div>
+      </article>
+      <article class="app">
         <h3>TrendScope</h3>
         <p>YouTube trends dashboard: live trending videos, engagement and momentum scores, a map view, bookmarks, Google sign-in and an admin panel, with hourly updates by cron.</p>
         <div class="facts"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MySQL</span><span class="tag">Chart.js</span><span class="tag">Leaflet</span></div>
@@ -388,7 +399,7 @@ footer { padding-block: 24px 40px; color: var(--muted); font-size: .82rem; }
       <div class="entry">
         <span class="when">2026 – present</span>
         <div><h3>Founder &amp; Lead Developer · DUODEVS</h3>
-        <p>Software studio in Sargodha building Android apps, web apps, websites and CRM tools for local and international clients. Built 10+ apps and games and the studio website.</p></div>
+        <p>Software studio in Sargodha building Android apps, web apps, websites and CRM tools for local and international clients. Built 15+ apps and games and the studio website, with an animated 3D background.</p></div>
       </div>
       <div class="entry">
         <span class="when">In progress</span>
