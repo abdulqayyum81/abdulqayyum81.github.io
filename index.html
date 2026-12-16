@@ -96,7 +96,20 @@ section.alt{background:var(--alt)}
 .feature .top img{width:60px;height:60px;border-radius:16px}
 .feature ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:6px}
 .status{font-size:.85rem;font-weight:600;color:var(--muted)}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.shorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);gap:18px;margin-bottom:18px}
+.short{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 16px;display:flex;flex-direction:column;gap:6px}
+.short video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:12px;display:block}
+.short h3{font-size:1rem;margin-top:8px;padding-inline:6px}
+.short .meta{font-size:.8rem;font-weight:600;color:var(--accent);padding-inline:6px}
+.shorts .channel{grid-template-columns:minmax(0,1fr);align-content:center;padding:26px}
+.shorts .channel img{display:none}
+.sub-h{font:700 1.15rem var(--head);margin:34px 0 14px}
+.videos.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.site{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:18px}
+.site img{width:100%;height:100%;object-fit:cover;object-position:top}
+.site .body{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.site p{color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card>img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .card .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -160,6 +173,9 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
 @media (max-width:980px){
  .apps,.tools{grid-template-columns:repeat(2,minmax(0,1fr))}
  .videos,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shorts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .shorts .channel{grid-column:1/-1}
+ .site{grid-template-columns:minmax(0,1fr)}
  .links{display:none}
  .nav .btn{margin-left:auto}
 }
@@ -170,7 +186,9 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media (max-width:560px){
- .apps,.tools,.videos,.grid3{grid-template-columns:minmax(0,1fr)}
+ .apps,.tools,.videos,.videos.two,.grid3{grid-template-columns:minmax(0,1fr)}
+ .shorts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shorts .short:nth-child(3){display:none}
  .chip{display:none}
  .channel{grid-template-columns:72px minmax(0,1fr)}
  .channel img{width:72px}
@@ -204,7 +222,7 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
         <div class="screen"><img src="media/paw-unity.jpg" alt="Paw Shelter Unity game: shelter rooms, pets and upgrade spots"></div>
         <div class="base"></div>
       </div>
-      <div class="phone"><img src="media/short-car.jpg" alt="Animated Short: escaping a sinking car"></div>
+      <div class="phone"><img src="media/short-ant.jpg" alt="Animated Short: what if you shrank to the size of an ant"></div>
       <div class="chip"><img src="icons/nitroapex.png" alt=""><div><b>Nitro Apex</b><span>Live on Google Play</span></div></div>
     </div>
   </div>
@@ -212,8 +230,8 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
   <div class="stats">
     <div><b>15+</b><span>Android apps and games built</span></div>
     <div><b>6</b><span>Unity games made</span></div>
+    <div><b>9</b><span>animated Short episodes made</span></div>
     <div><b>12</b><span>production releases in one week</span></div>
-    <div><b>7K+</b><span>views on my animated Shorts</span></div>
   </div>
 </div>
 
@@ -231,6 +249,7 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
       <li>Replaced blocking requests with a job queue that shows live 0–100% progress and returns a signed CloudFront download link.</li>
       <li>Combined three caption render passes into a single FFmpeg encode, and added CDN delivery and 720p previews inside the AWS free tier.</li>
       <li>Shipped 12 production releases (v54 to v65) in one week, and published Android app updates (v1.44) to Google Play.</li>
+      <li>Built two animated caption templates (Ember Pop and Luxe Mix) that match the client's reference videos, with text that can sit behind the speaker.</li>
       <li>Added a spending cap on Lambda and fixed an export crash, so cloud costs stay predictable.</li>
     </ul>
     <div>
@@ -283,6 +302,7 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
     <article class="card"><img src="media/sunset-racer.jpg" alt="Sunset Apex Racer: motorbike on a coastal mountain road at sunset"><div class="in"><h3>Sunset Apex Racer</h3><p>Motorbike racing along a coastal mountain road: cliffside curves, a tunnel bridge and an uphill hairpin, lit by a low sunset.</p><div class="tags"><span class="tag">Unity</span><span class="tag">PBR textures</span></div></div></article>
     <article class="card"><img src="media/swamp-4x4.jpg" alt="Swamp Torque 4x4: lifted truck with bikes and buggies on a dirt road"><div class="in"><h3>Swamp Torque 4x4</h3><p>Off-road driving through bayou mud, river fords and red-clay hills, with a garage, checkpoints, storm mode and 4WD controls.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Android</span><span class="tag">Vehicle physics</span></div></div></article>
     <article class="card"><img src="media/skyline-docks.jpg" alt="Skyline Parkour floating island course"><div class="in"><h3>Skyline Parkour</h3><p>Competitive 3D parkour game with floating-island courses, built for 60 fps on mid-range phones and shipped as a signed APK.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">C#</span></div></div></article>
+    <article class="card"><img src="media/city-downtown.jpg" alt="Open-world city map rendered in Blender: downtown street"><div class="in"><h3>Open-world city map</h3><p>A 1.8 km game map generated in Blender with Python: roads, cars, enterable interiors, natural trees and districts styled after Japan, India, the UK and more.</p><div class="tags"><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">glTF</span></div></div></article>
   </div>
 </div></section>
 
@@ -290,23 +310,33 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
   <div class="head">
     <span class="kicker">Video and motion</span>
     <h2>Animated videos, made in code</h2>
-    <p>A few samples in different styles. Frames, transitions and sound are generated with Python and finished in FFmpeg. More are on my YouTube channel.</p>
+    <p>Shorts, long-form documentaries and explainers. Characters, frames, voice and sound are generated with Python and finished in FFmpeg, so a full episode can be made in a day.</p>
   </div>
-  <div class="videos">
-    <div class="vid"><video controls preload="none" playsinline poster="media/vox-boarding.jpg" src="media/vox-boarding.mp4"></video><h3>Editorial explainer: airline boarding</h3><span class="meta">16:9 · 1080p · 74 s</span><p>Paper-card collage with torn photos, highlighter reveals and an animated bar chart timed to the narration.</p></div>
-    <div class="vid"><video controls preload="none" playsinline poster="media/vox-tibet.jpg" src="media/vox-tibet.mp4"></video><h3>Map explainer: why planes avoid Tibet</h3><span class="meta">16:9 · 1080p · 66 s</span><p>Animated map, plateau outline and an altitude diagram, with labelled flight corridors.</p></div>
-    <div class="vid"><video controls preload="none" playsinline poster="media/forged.jpg" src="media/forged.mp4"></video><h3>Documentary scene: forged paintings</h3><span class="meta">16:9 · 1080p · 30 s · edit test to a client brief</span><p>Spotlit gallery from the supplied storyboard and voice-over, with rolling price graphics and subtitles.</p></div>
-    <div class="vid"><video controls preload="none" playsinline poster="media/costco.jpg" src="media/costco.mp4"></video><h3>Whiteboard money explainer</h3><span class="meta">16:9 · 1080p · 57 s</span><p>Newspaper-style chart, a real annual-report page with a highlighter wipe, and hand-drawn figures.</p></div>
-    <div class="vid"><video controls preload="none" playsinline poster="media/documentary.jpg" src="media/documentary.mp4"></video><h3>Faceless documentary opening</h3><span class="meta">16:9 · 1080p · 40 s</span><p>The 1720 South Sea Bubble: hook, title card, animated map and a live price chart.</p></div>
+  <h3 class="sub-h">Animated Shorts series · 9 episodes</h3>
+  <div class="shorts">
+    <div class="short"><video controls preload="none" playsinline poster="media/short-brain.jpg" src="media/short-brain.mp4"></video><h3>Your brain is lying to you</h3><span class="meta">9:16 · 60 fps · 55 s</span></div>
+    <div class="short"><video controls preload="none" playsinline poster="media/short-earth.jpg" src="media/short-earth.mp4"></video><h3>Jumping through the Earth</h3><span class="meta">9:16 · 60 fps · 52 s</span></div>
+    <div class="short"><video controls preload="none" playsinline poster="media/short-ant.jpg" src="media/short-ant.mp4"></video><h3>Shrinking to ant size</h3><span class="meta">9:16 · 60 fps · 54 s</span></div>
     <div class="channel">
       <img src="media/short-car.jpg" alt="Waitt, Whatt Short thumbnail">
       <div>
         <span class="kicker">My YouTube channel</span>
         <h3>Waitt, Whatt</h3>
-        <p>Animated Shorts on weird facts and survival science. 7K+ views so far.</p>
+        <p>Fact and what-if Shorts with a cartoon mascot, karaoke captions and sound design. Each episode comes with thumbnails, titles and fact-check notes. 7K+ views so far.</p>
         <a class="btn" href="https://www.youtube.com/@waittwhat23" target="_blank" rel="noopener">Watch on YouTube</a>
       </div>
     </div>
+  </div>
+  <h3 class="sub-h">Long-form finance documentaries</h3>
+  <div class="videos two">
+    <div class="vid"><video controls preload="none" playsinline poster="media/fed-debt.jpg" src="media/fed-debt.mp4"></video><h3>The Fed debt trap</h3><span class="meta">16:9 · 13 min · opening 45 s shown</span><p>Hand-drawn presenter, live charts and chapter cards explaining how rising yields squeeze government debt.</p></div>
+    <div class="vid"><video controls preload="none" playsinline poster="media/ai-boom.jpg" src="media/ai-boom.mp4"></video><h3>The AI boom and the 2000 twist</h3><span class="meta">16:9 · 9.5 min · opening 45 s shown</span><p>Compares today's AI spending with railroads, highways and the dot-com era, using animated data charts in 12 chapters.</p></div>
+  </div>
+  <h3 class="sub-h">Explainers and client edit tests</h3>
+  <div class="videos">
+    <div class="vid"><video controls preload="none" playsinline poster="media/vox-boarding.jpg" src="media/vox-boarding.mp4"></video><h3>Editorial explainer: airline boarding</h3><span class="meta">16:9 · 1080p · 74 s</span><p>Paper-card collage with torn photos, highlighter reveals and an animated bar chart timed to the narration.</p></div>
+    <div class="vid"><video controls preload="none" playsinline poster="media/vox-tibet.jpg" src="media/vox-tibet.mp4"></video><h3>Map explainer: why planes avoid Tibet</h3><span class="meta">16:9 · 1080p · 66 s</span><p>Animated map, plateau outline and an altitude diagram, with labelled flight corridors.</p></div>
+    <div class="vid"><video controls preload="none" playsinline poster="media/forged.jpg" src="media/forged.mp4"></video><h3>Documentary scene: forged paintings</h3><span class="meta">16:9 · 1080p · 30 s · edit test to a client brief</span><p>Spotlit gallery from the supplied storyboard and voice-over, with rolling price graphics and subtitles.</p></div>
   </div>
 </div></section>
 
@@ -334,6 +364,16 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
     <span class="kicker">Web and AI</span>
     <h2>Web apps and AI tools</h2>
   </div>
+  <article class="site">
+    <img src="media/duodevs-site.jpg" alt="DUODEVS studio website home page">
+    <div class="body">
+      <span class="status">Live · Netlify</span>
+      <h3>DUODEVS studio website</h3>
+      <p>Company site for my app studio: services, process, company details and the privacy policy and terms used by all the studio's Google Play apps. It also hosts the app-ads.txt file that verifies the apps with AdMob.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Netlify</span><span class="tag">AdMob</span></div>
+      <a class="btn line" href="https://duodevss.netlify.app" target="_blank" rel="noopener" style="align-self:start">Visit the site</a>
+    </div>
+  </article>
   <div class="tools">
     <article class="app"><h3>Caption Behind Subject</h3><p>AI video pipeline that places animated captions behind the speaker, using person segmentation and alpha compositing. R&amp;D for a client.</p><div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">FFmpeg</span></div></article>
     <article class="app"><h3>AI Interview Trainer</h3><p>Android app for mock job interviews by chat or voice, with AI feedback per answer and progress tracking. My university project.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">Gemini API</span></div></article>
@@ -349,7 +389,7 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
     <div class="time">
       <div class="entry"><span class="when">Oct 2026 to now</span><h3>Full-Stack Developer (contract) · Bolti AI</h3><p>Own the web app, cloud infrastructure and caption templates for an AI video-captioning SaaS. Moved exports to AWS Lambda, added a job queue and CDN, and wrote the technical handover.</p></div>
       <div class="entry"><span class="when">2026 to now</span><h3>Founder and Lead Developer · DUODEVS</h3><p>Studio in Sargodha building Android apps, Unity games, websites and CRM tools for local and international clients. 15+ apps and games built.</p></div>
-      <div class="entry"><span class="when">2026 to now</span><h3>Video producer and 3D artist</h3><p>Run the Waitt, Whatt animated Shorts channel and make explainer and documentary samples with code-driven animation, Blender and FFmpeg.</p></div>
+      <div class="entry"><span class="when">2026 to now</span><h3>Video producer and 3D artist</h3><p>Run the Waitt, Whatt animated Shorts channel (9 episodes from one automated pipeline) and make long-form finance documentaries and explainers with code-driven animation, Blender and FFmpeg.</p></div>
       <div class="entry"><span class="when">In progress</span><h3>Bachelor's in Information Technology</h3><p>Pursuing my IT degree alongside client and studio work.</p></div>
     </div>
   </div>
