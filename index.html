@@ -104,6 +104,15 @@ section.alt{background:var(--alt)}
 .short .meta{font-size:.8rem;font-weight:600;color:var(--accent);padding-inline:6px}
 .shorts .channel{grid-template-columns:minmax(0,1fr);align-content:center;padding:26px}
 .shorts .channel img{display:none}
+.tpl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:36px;margin-top:40px;padding:clamp(22px,3vw,34px);background:var(--alt);border:1px solid var(--line);border-radius:22px}
+.tpl h3{font-size:1.4rem;margin:8px 0 10px}
+.tpl p{color:var(--muted)}
+.tpl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tpl-list div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.tpl-list b{display:block;font:700 .98rem var(--head)}
+.tpl-list span{display:block;color:var(--muted);font-size:.86rem;line-height:1.35}
+@media (max-width:860px){.tpl{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.tpl-list{grid-template-columns:minmax(0,1fr)}}
 .sub-h{font:700 1.15rem var(--head);margin:34px 0 14px}
 .videos.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .site{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:18px}
@@ -249,7 +258,7 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
       <li>Replaced blocking requests with a job queue that shows live 0–100% progress and returns a signed CloudFront download link.</li>
       <li>Combined three caption render passes into a single FFmpeg encode, and added CDN delivery and 720p previews inside the AWS free tier.</li>
       <li>Shipped 12 production releases (v54 to v65) in one week, and published Android app updates (v1.44) to Google Play.</li>
-      <li>Built two animated caption templates (Ember Pop and Luxe Mix) that match the client's reference videos, with text that can sit behind the speaker.</li>
+      <li>Designed and built 15+ animated caption templates for the editor, in English and Urdu, from mood boards and sample renders to production code.</li>
       <li>Added a spending cap on Lambda and fixed an export crash, so cloud costs stay predictable.</li>
     </ul>
     <div>
@@ -274,6 +283,31 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
         </svg>
       </div>
       <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">AWS Lambda</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">FFmpeg</span><span class="tag">Flutter</span></div>
+    </div>
+  </div>
+  <div class="tpl">
+    <div>
+      <span class="kicker">Caption templates</span>
+      <h3>15+ animated caption styles I designed and built</h3>
+      <p>Each one animates word by word in sync with the voice, works in English and Urdu, and renders the same in the live editor and in the exported video. Several were rebuilt to match reference videos the client supplied.</p>
+    </div>
+    <div class="tpl-list">
+      <div><b>Ember Pop</b><span>keywords pop in orange to red</span></div>
+      <div><b>Luxe Mix</b><span>glossy keywords rise in with a blur</span></div>
+      <div><b>Josh</b><span>big keyword with small words pinned to its corners</span></div>
+      <div><b>Dhamaka</b><span>explosive bold hook style</span></div>
+      <div><b>Bayaan</b><span>bold hero captions</span></div>
+      <div><b>QALAM</b><span>Urdu calligraphy style</span></div>
+      <div><b>Safed Stroke</b><span>clean white brush stroke</span></div>
+      <div><b>Chat Bubble</b><span>lines arrive as chat messages</span></div>
+      <div><b>Comic Boom</b><span>comic burst slams in with the word</span></div>
+      <div><b>Bubble Gum</b><span>pink bubble letters with floating balls</span></div>
+      <div><b>Doodle Pop</b><span>hand-drawn doodles around the text</span></div>
+      <div><b>Emoji Pop</b><span>matching emoji pop beside keywords</span></div>
+      <div><b>Liquid Chrome</b><span>shiny metallic headline words</span></div>
+      <div><b>Face Follow</b><span>captions track the speaker's face</span></div>
+      <div><b>Newspaper Cutout</b><span>ransom-note paper cut letters</span></div>
+      <div><b>Research Highlighter</b><span>marker sweeps over key facts</span></div>
     </div>
   </div>
 </div></section>
@@ -314,9 +348,9 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
   </div>
   <h3 class="sub-h">Animated Shorts series · 9 episodes</h3>
   <div class="shorts">
-    <div class="short"><video controls preload="none" playsinline poster="media/short-brain.jpg" src="media/short-brain.mp4"></video><h3>Your brain is lying to you</h3><span class="meta">9:16 · 60 fps · 55 s</span></div>
-    <div class="short"><video controls preload="none" playsinline poster="media/short-earth.jpg" src="media/short-earth.mp4"></video><h3>Jumping through the Earth</h3><span class="meta">9:16 · 60 fps · 52 s</span></div>
-    <div class="short"><video controls preload="none" playsinline poster="media/short-ant.jpg" src="media/short-ant.mp4"></video><h3>Shrinking to ant size</h3><span class="meta">9:16 · 60 fps · 54 s</span></div>
+    <div class="short"><video controls preload="metadata" playsinline poster="media/short-brain.jpg" src="media/short-brain.mp4"></video><h3>Your brain is lying to you</h3><span class="meta">9:16 · 60 fps · 55 s</span></div>
+    <div class="short"><video controls preload="metadata" playsinline poster="media/short-earth.jpg" src="media/short-earth.mp4"></video><h3>Jumping through the Earth</h3><span class="meta">9:16 · 60 fps · 52 s</span></div>
+    <div class="short"><video controls preload="metadata" playsinline poster="media/short-ant.jpg" src="media/short-ant.mp4"></video><h3>Shrinking to ant size</h3><span class="meta">9:16 · 60 fps · 54 s</span></div>
     <div class="channel">
       <img src="media/short-car.jpg" alt="Waitt, Whatt Short thumbnail">
       <div>
@@ -329,14 +363,14 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
   </div>
   <h3 class="sub-h">Long-form finance documentaries</h3>
   <div class="videos two">
-    <div class="vid"><video controls preload="none" playsinline poster="media/fed-debt.jpg" src="media/fed-debt.mp4"></video><h3>The Fed debt trap</h3><span class="meta">16:9 · 13 min · opening 45 s shown</span><p>Hand-drawn presenter, live charts and chapter cards explaining how rising yields squeeze government debt.</p></div>
-    <div class="vid"><video controls preload="none" playsinline poster="media/ai-boom.jpg" src="media/ai-boom.mp4"></video><h3>The AI boom and the 2000 twist</h3><span class="meta">16:9 · 9.5 min · opening 45 s shown</span><p>Compares today's AI spending with railroads, highways and the dot-com era, using animated data charts in 12 chapters.</p></div>
+    <div class="vid"><video controls preload="metadata" playsinline poster="media/fed-debt.jpg" src="media/fed-debt.mp4"></video><h3>The Fed debt trap</h3><span class="meta">16:9 · 13 min · opening 45 s shown</span><p>Hand-drawn presenter, live charts and chapter cards explaining how rising yields squeeze government debt.</p></div>
+    <div class="vid"><video controls preload="metadata" playsinline poster="media/ai-boom.jpg" src="media/ai-boom.mp4"></video><h3>The AI boom and the 2000 twist</h3><span class="meta">16:9 · 9.5 min · opening 45 s shown</span><p>Compares today's AI spending with railroads, highways and the dot-com era, using animated data charts in 12 chapters.</p></div>
   </div>
   <h3 class="sub-h">Explainers and client edit tests</h3>
   <div class="videos">
-    <div class="vid"><video controls preload="none" playsinline poster="media/vox-boarding.jpg" src="media/vox-boarding.mp4"></video><h3>Editorial explainer: airline boarding</h3><span class="meta">16:9 · 1080p · 74 s</span><p>Paper-card collage with torn photos, highlighter reveals and an animated bar chart timed to the narration.</p></div>
-    <div class="vid"><video controls preload="none" playsinline poster="media/vox-tibet.jpg" src="media/vox-tibet.mp4"></video><h3>Map explainer: why planes avoid Tibet</h3><span class="meta">16:9 · 1080p · 66 s</span><p>Animated map, plateau outline and an altitude diagram, with labelled flight corridors.</p></div>
-    <div class="vid"><video controls preload="none" playsinline poster="media/forged.jpg" src="media/forged.mp4"></video><h3>Documentary scene: forged paintings</h3><span class="meta">16:9 · 1080p · 30 s · edit test to a client brief</span><p>Spotlit gallery from the supplied storyboard and voice-over, with rolling price graphics and subtitles.</p></div>
+    <div class="vid"><video controls preload="metadata" playsinline poster="media/vox-boarding.jpg" src="media/vox-boarding.mp4"></video><h3>Editorial explainer: airline boarding</h3><span class="meta">16:9 · 1080p · 74 s</span><p>Paper-card collage with torn photos, highlighter reveals and an animated bar chart timed to the narration.</p></div>
+    <div class="vid"><video controls preload="metadata" playsinline poster="media/vox-tibet.jpg" src="media/vox-tibet.mp4"></video><h3>Map explainer: why planes avoid Tibet</h3><span class="meta">16:9 · 1080p · 66 s</span><p>Animated map, plateau outline and an altitude diagram, with labelled flight corridors.</p></div>
+    <div class="vid"><video controls preload="metadata" playsinline poster="media/forged.jpg" src="media/forged.mp4"></video><h3>Documentary scene: forged paintings</h3><span class="meta">16:9 · 1080p · 30 s · edit test to a client brief</span><p>Spotlit gallery from the supplied storyboard and voice-over, with rolling price graphics and subtitles.</p></div>
   </div>
 </div></section>
 
