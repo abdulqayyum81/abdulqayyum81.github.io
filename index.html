@@ -238,8 +238,8 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
 
   <div class="stats">
     <div><b>15+</b><span>Android apps and games built</span></div>
-    <div><b>6</b><span>Unity games made</span></div>
-    <div><b>9</b><span>animated Short episodes made</span></div>
+    <div><b>7</b><span>Unity games made</span></div>
+    <div><b>12</b><span>animated Short episodes made</span></div>
     <div><b>12</b><span>production releases in one week</span></div>
   </div>
 </div>
@@ -257,7 +257,8 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
       <li>Built an authenticated TLS tunnel so Lambda reaches the private PostgreSQL database without opening the database port.</li>
       <li>Replaced blocking requests with a job queue that shows live 0–100% progress and returns a signed CloudFront download link.</li>
       <li>Combined three caption render passes into a single FFmpeg encode, and added CDN delivery and 720p previews inside the AWS free tier.</li>
-      <li>Shipped 12 production releases (v54 to v65) in one week, and published Android app updates (v1.44) to Google Play.</li>
+      <li>Shipped 12 production releases (v54 to v65) in one week (the site is now on v106), plus Android app updates (v1.44) on Google Play.</li>
+      <li>Made the admin panel work on phones, and built face tracking that reframes wide videos to 9:16 and keeps captions on the speaker.</li>
       <li>Designed and built 15+ animated caption templates for the editor, in English and Urdu, from mood boards and sample renders to production code.</li>
       <li>Added a spending cap on Lambda and fixed an export crash, so cloud costs stay predictable.</li>
     </ul>
@@ -319,6 +320,20 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
     <p>Mobile games in Unity, with 3D models, maps and sound made by me, tuned to run smoothly on low-end Android phones.</p>
   </div>
   <article class="feature">
+    <div class="pics"><img src="media/skyhop-air.jpg" alt="SkyHop Pilot: small plane cruising over an island airport, with flight HUD"></div>
+    <div class="body">
+      <div><h3>SkyHop Pilot</h3><span class="status">Unity 6 · Android · in development</span></div>
+      <p>A casual flight game with semi-real physics: fly island-hopping routes between airports, land on time and unlock new planes.</p>
+      <ul>
+        <li>Real aerodynamics: lift and stall from angle of attack, drag, flaps, wind gusts and ground effect</li>
+        <li>12 km island with 5 airports, a city, towns, road traffic, ships and mountains</li>
+        <li>5 planes modelled in Blender with Python, and crashes that break the plane apart</li>
+        <li>Automatic test flights check take-off, climb, stall and landing numbers for every plane</li>
+      </ul>
+      <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Flight physics</span><span class="tag">Blender</span></div>
+    </div>
+  </article>
+  <article class="feature">
     <div class="pics"><img src="media/paw-unity.jpg" alt="Paw Shelter: shelter rooms with pets, staff and upgrade spots"></div>
     <div class="body">
       <div class="top"><img src="icons/pawshelter.png" alt="Paw Shelter app icon"><div><h3>Paw Shelter</h3><span class="status">Unity 6 · Android · in testing</span></div></div>
@@ -346,7 +361,7 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
     <h2>Animated videos, made in code</h2>
     <p>Shorts, long-form documentaries and explainers. Characters, frames, voice and sound are generated with Python and finished in FFmpeg, so a full episode can be made in a day.</p>
   </div>
-  <h3 class="sub-h">Animated Shorts series · 9 episodes</h3>
+  <h3 class="sub-h">Animated Shorts series · 12 episodes</h3>
   <div class="shorts">
     <div class="short"><video controls preload="metadata" playsinline poster="media/short-brain.jpg" src="media/short-brain.mp4"></video><h3>Your brain is lying to you</h3><span class="meta">9:16 · 60 fps · 55 s</span></div>
     <div class="short"><video controls preload="metadata" playsinline poster="media/short-earth.jpg" src="media/short-earth.mp4"></video><h3>Jumping through the Earth</h3><span class="meta">9:16 · 60 fps · 52 s</span></div>
@@ -381,7 +396,7 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
     <p>Each one is a signed release with a store listing and privacy policy. Most run fully offline with no data collection.</p>
   </div>
   <div class="apps">
-    <article class="app"><div class="top"><img src="icons/nitroapex.png" alt="Nitro Apex icon"><div><h3>Nitro Apex</h3><small>Live on Google Play · v2.2</small></div></div><p>3D street racing: 14 cars, 12 city circuits, career and weekly events. Rebuilt in Unity, with rewarded ads and consent.</p></article>
+    <article class="app"><div class="top"><img src="icons/nitroapex.png" alt="Nitro Apex icon"><div><h3>Nitro Apex</h3><small>Live on Google Play · v2.2</small></div></div><p>3D street racing: 14 cars, 12 city circuits, career and weekly events. Rebuilt in Unity, with smarter race AI, rewarded ads and consent.</p></article>
     <article class="app"><div class="top"><img src="icons/paperly.png" alt="Paperly PDF icon"><div><h3>Paperly PDF</h3><small>com.duodevs.paperly</small></div></div><p>PDF reader with 25+ tools: convert to Word, merge, split, compress, sign and watermark.</p></article>
     <article class="app"><div class="top"><img src="icons/bubbletubes.png" alt="Bubble Tubes icon"><div><h3>Bubble Tubes</h3><small>com.duodevs.bubbletubes</small></div></div><p>Colour-sort puzzle with 1,000 generated levels, each checked solvable by a test script.</p></article>
     <article class="app"><div class="top"><img src="icons/blockbloom.png" alt="Block Bloom icon"><div><h3>Block Bloom</h3><small>com.duodevs.blockbloom</small></div></div><p>Garden block puzzle with endless mode and 120 adventure levels in 12 chapters.</p></article>
@@ -390,7 +405,7 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
     <article class="app"><div class="top"><img src="icons/glowup.png" alt="Glow Up Studio icon"><div><h3>Glow Up Studio</h3><small>com.duodevs.glowupstudio</small></div></div><p>Kids' spa, makeup and dress-up game with a judged fashion challenge.</p></article>
     <article class="app"><div class="top"><img src="icons/stylishname.png" alt="Stylish Name Maker icon"><div><h3>Stylish Name Maker</h3><small>com.duodevs.stylishname</small></div></div><p>Turns a name into 206 font and decoration styles.</p></article>
   </div>
-  <p class="also">Also built: Starlight Piano, Fridge Tidy, Escape Run, Snake, Bubble Bounce Safari, Tiki Pop Island Safari and HealthMont.</p>
+  <p class="also">Also built: Snake Dragon and Sky Bounce (on Google Play with AdMob ads; Snake Dragon's listing is written in 9 languages), Starlight Piano, Fridge Tidy, Escape Run, Bubble Bounce Safari, Tiki Pop Island Safari and HealthMont.</p>
 </div></section>
 
 <section id="tools"><div class="wrap">
@@ -423,7 +438,7 @@ footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32p
     <div class="time">
       <div class="entry"><span class="when">Oct 2026 to now</span><h3>Full-Stack Developer (contract) · Bolti AI</h3><p>Own the web app, cloud infrastructure and caption templates for an AI video-captioning SaaS. Moved exports to AWS Lambda, added a job queue and CDN, and wrote the technical handover.</p></div>
       <div class="entry"><span class="when">2026 to now</span><h3>Founder and Lead Developer · DUODEVS</h3><p>Studio in Sargodha building Android apps, Unity games, websites and CRM tools for local and international clients. 15+ apps and games built.</p></div>
-      <div class="entry"><span class="when">2026 to now</span><h3>Video producer and 3D artist</h3><p>Run the Waitt, Whatt animated Shorts channel (9 episodes from one automated pipeline) and make long-form finance documentaries and explainers with code-driven animation, Blender and FFmpeg.</p></div>
+      <div class="entry"><span class="when">2026 to now</span><h3>Video producer and 3D artist</h3><p>Run the Waitt, Whatt animated Shorts channel (12 episodes from one automated pipeline), make long-form finance documentaries and explainers, and do sound design (SFX and music) for client edits, with code-driven animation, Blender and FFmpeg.</p></div>
       <div class="entry"><span class="when">In progress</span><h3>Bachelor's in Information Technology</h3><p>Pursuing my IT degree alongside client and studio work.</p></div>
     </div>
   </div>
