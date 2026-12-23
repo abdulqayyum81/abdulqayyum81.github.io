@@ -2,479 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Abdul Qayyum Portfolio</title>
-<meta name="claude:search" content="A clean, professional developer portfolio on a white page with a blue accent. The top shows a laptop and phone mock-up with real game screens, then a client case study with an architecture diagram, Unity games with screenshots, playable video samples and a YouTube Shorts channel, Android apps on Google Play, web and AI tools, experience beside skills, and a dark contact band. Personal website, similar to a developer resume site.">
+<title>Abdul Qayyum, developer</title>
+<meta name="description" content="Full-stack, Android and Unity developer in Pakistan. Web products and servers, Google Play apps, 3D games and animated videos.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
-<style>
-:root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#0c1018);--alt:light-dark(#f4f6fa,#121826);--card:light-dark(#ffffff,#161d2b);
- --ink:light-dark(#0b1220,#eef2f8);--muted:light-dark(#5a6375,#a2acbd);--line:light-dark(#e4e8ef,#263043);
- --accent:light-dark(#2563eb,#6ea2ff);--soft:light-dark(#eaf1ff,#1a2a4a);--dark:#0b1220;
- --head:"Inter Tight","Inter","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--body);overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{font-family:var(--head);margin:0;line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800;letter-spacing:-.025em}
-h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
-p{margin:0}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1200px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-section{padding-block:clamp(56px,7vw,96px)}
-section.alt{background:var(--alt)}
-.kicker{font-size:.95rem;font-weight:600;color:var(--accent)}
-.head{display:flex;flex-direction:column;gap:10px;max-width:62ch;margin-bottom:36px}
-.head p{color:var(--muted);font-size:1.05rem}
-.btn{font:600 .95rem var(--body);display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer}
-.btn.blue{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:.8rem;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--accent)}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--head);text-decoration:none}
-.logo i{width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.85rem}
-.links{display:flex;gap:22px;margin-left:auto;font-size:.95rem;font-weight:500}
-.links a{text-decoration:none;color:var(--muted)}
-.links a:hover{color:var(--ink)}
-
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,5vw,64px);align-items:center;padding-block:clamp(40px,6vw,84px) clamp(40px,5vw,64px)}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
-.badge b{width:8px;height:8px;border-radius:50%;background:#16a34a}
-.hero h1{font-size:clamp(2.8rem,6vw,4.6rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:20px}
-.hero .role{font:600 clamp(1.15rem,2vw,1.4rem)/1.3 var(--head);color:var(--accent);margin-top:14px}
-.hero .lede{color:var(--muted);margin-top:16px;max-width:52ch;font-size:1.08rem}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-#copied{min-height:1.4em;margin-top:8px;font-size:.9rem;color:var(--accent)}
-.stage{position:relative;padding:4% 5% 9% 5%}
-.laptop .screen{background:#0b1220;border-radius:14px 14px 4px 4px;padding:2.2%;box-shadow:0 30px 60px -30px rgba(11,18,32,.55)}
-.laptop .screen img{border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%}
-.laptop .base{height:14px;margin:0 -6%;border-radius:0 0 16px 16px;background:linear-gradient(#d7dce5,#aeb6c4)}
-.laptop .base::before{content:"";display:block;width:16%;height:5px;margin:0 auto;border-radius:0 0 6px 6px;background:#9aa3b2}
-.phone{position:absolute;right:-2%;bottom:0;width:27%;background:#0b1220;border-radius:22px;padding:2.4%;box-shadow:0 28px 50px -24px rgba(11,18,32,.6)}
-.phone img{border-radius:15px;aspect-ratio:9/19;object-fit:cover;width:100%}
-.chip{position:absolute;left:-3%;bottom:6%;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px 10px 10px;box-shadow:0 20px 40px -24px rgba(11,18,32,.5)}
-.chip img{width:44px;height:44px;border-radius:12px}
-.chip b{display:block;font:700 .95rem var(--head)}
-.chip span{font-size:.8rem;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;background:var(--card)}
-.stats div{padding:22px 24px;border-left:1px solid var(--line)}
-.stats div:first-child{border-left:0}
-.stats b{display:block;font:800 clamp(1.9rem,3.4vw,2.6rem)/1 var(--head);letter-spacing:-.03em}
-.stats span{display:block;margin-top:8px;color:var(--muted);font-size:.95rem}
-
-/* case study */
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.case ul{margin:0;padding-left:20px;display:grid;gap:12px}
-.case li::marker{color:var(--accent)}
-.case li b{font-weight:600}
-.diagram{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;overflow-x:auto}
-.diagram svg{width:100%;min-width:440px;height:auto;display:block}
-.diagram text{font:11px var(--body);fill:var(--ink)}
-.diagram .sub{fill:var(--muted);font-size:10px}
-.diagram rect.box{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
-.diagram rect.hot{fill:var(--soft);stroke:var(--accent)}
-.diagram path{stroke:var(--muted);stroke-width:1.3;fill:none}
-.diagram path.hot{stroke:var(--accent);stroke-dasharray:4 3}
-.case .tags{margin-top:18px}
-
-/* games */
-.feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:18px}
-.feature .pics{display:grid;grid-template-rows:minmax(0,1fr) auto}
-.feature .pics img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
-.feature .body{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px}
-.feature .top{display:flex;align-items:center;gap:14px}
-.feature .top img{width:60px;height:60px;border-radius:16px}
-.feature ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:6px}
-.status{font-size:.85rem;font-weight:600;color:var(--muted)}
-.grid3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.shorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);gap:18px;margin-bottom:18px}
-.short{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 16px;display:flex;flex-direction:column;gap:6px}
-.short video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:12px;display:block}
-.short h3{font-size:1rem;margin-top:8px;padding-inline:6px}
-.short .meta{font-size:.8rem;font-weight:600;color:var(--accent);padding-inline:6px}
-.shorts .channel{grid-template-columns:minmax(0,1fr);align-content:center;padding:26px}
-.shorts .channel img{display:none}
-.tpl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:36px;margin-top:40px;padding:clamp(22px,3vw,34px);background:var(--alt);border:1px solid var(--line);border-radius:22px}
-.tpl h3{font-size:1.4rem;margin:8px 0 10px}
-.tpl p{color:var(--muted)}
-.tpl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tpl-list div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.tpl-list b{display:block;font:700 .98rem var(--head)}
-.tpl-list span{display:block;color:var(--muted);font-size:.86rem;line-height:1.35}
-@media (max-width:860px){.tpl{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:420px){.tpl-list{grid-template-columns:minmax(0,1fr)}}
-.sub-h{font:700 1.15rem var(--head);margin:34px 0 14px}
-.videos.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.site{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:18px}
-.site img{width:100%;height:100%;object-fit:cover;object-position:top}
-.site .body{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:12px;justify-content:center}
-.site p{color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card>img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.card .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card p{color:var(--muted);font-size:.95rem}
-.card .tags{margin-top:auto;padding-top:8px}
-
-/* video */
-.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.vid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 18px;display:flex;flex-direction:column;gap:6px}
-.vid video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px;display:block}
-.vid h3,.vid p,.vid .meta{padding-inline:8px}
-.vid h3{margin-top:10px;font-size:1.08rem}
-.vid .meta{font-size:.82rem;font-weight:600;color:var(--accent)}
-.vid p{color:var(--muted);font-size:.93rem}
-.channel{background:var(--dark);color:#fff;border-radius:18px;padding:22px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:center}
-.channel img{width:92px;aspect-ratio:9/16;object-fit:cover;border-radius:12px}
-.channel .kicker{color:#8db4ff}
-.channel h3{font-size:1.45rem;margin:4px 0 6px}
-.channel p{color:#c2cbda;font-size:.92rem;margin-bottom:14px}
-.channel .btn{background:#fff;color:var(--dark);border-color:#fff;min-height:42px}
-
-/* apps */
-.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.app .top{display:flex;align-items:center;gap:12px}
-.app .top img{width:48px;height:48px;border-radius:12px;flex:none}
-.app h3{font-size:1.02rem}
-.app small{display:block;color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
-.app p{color:var(--muted);font-size:.92rem}
-.also{margin-top:18px;color:var(--muted)}
-
-/* tools, experience */
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.tools .app .tags{margin-top:auto}
-.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-.time{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
-.entry{position:relative;padding:0 0 26px 26px}
-.entry::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
-.entry .when{font-size:.85rem;font-weight:600;color:var(--accent)}
-.entry h3{font-size:1.08rem;margin-top:4px}
-.entry p{color:var(--muted);margin-top:6px;font-size:.95rem}
-.skills{display:grid;gap:12px}
-.skills div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.skills h3{font-size:.98rem;margin-bottom:10px}
-.split h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:26px}
-
-/* contact */
-.contact{background:var(--dark);color:#fff}
-.contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}
-.contact h2{font-size:clamp(2.2rem,5vw,3.8rem);max-width:14ch}
-.contact .kicker{color:#8db4ff}
-.contact .btn{background:#fff;color:var(--dark);border-color:#fff;margin-top:24px}
-.contact ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:#c2cbda}
-.contact ul span{user-select:all;color:#fff}
-footer{background:var(--dark);color:#8792a6;font-size:.85rem;padding-block:0 32px}
-
-@media (prefers-reduced-motion:no-preference){
- .card,.vid,.app,.btn{transition:transform .2s ease,box-shadow .2s ease}
- .card:hover,.vid:hover,.app:hover{transform:translateY(-4px);box-shadow:0 18px 36px -24px rgba(11,18,32,.45)}
-}
-@media (max-width:980px){
- .apps,.tools{grid-template-columns:repeat(2,minmax(0,1fr))}
- .videos,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
- .shorts{grid-template-columns:repeat(3,minmax(0,1fr))}
- .shorts .channel{grid-column:1/-1}
- .site{grid-template-columns:minmax(0,1fr)}
- .links{display:none}
- .nav .btn{margin-left:auto}
-}
-@media (max-width:860px){
- .hero,.case,.feature,.split{grid-template-columns:minmax(0,1fr)}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .stats div:nth-child(3){border-left:0}
- .stats div:nth-child(n+3){border-top:1px solid var(--line)}
-}
-@media (max-width:560px){
- .apps,.tools,.videos,.videos.two,.grid3{grid-template-columns:minmax(0,1fr)}
- .shorts{grid-template-columns:repeat(2,minmax(0,1fr))}
- .shorts .short:nth-child(3){display:none}
- .chip{display:none}
- .channel{grid-template-columns:72px minmax(0,1fr)}
- .channel img{width:72px}
-}
-</style>
+<meta property="og:title" content="Abdul Qayyum, developer"><meta property="og:description" content="Full-stack, Android and Unity developer in Pakistan. Web products and servers, Google Play apps, 3D games and animated videos.">
+<meta property="og:image" content="https://abdulqayyum81.github.io/media/city-home.jpg"><meta property="og:url" content="https://abdulqayyum81.github.io/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a2f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='800' font-size='15' fill='%23101418'%3EAQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-<header class="nav"><div class="wrap">
-  <a class="logo" href="#top"><i>AQ</i>Abdul Qayyum</a>
-  <nav class="links" aria-label="Sections"><a href="#work">Case study</a><a href="#games">Games</a><a href="#video">Video</a><a href="#apps">Apps</a><a href="#tools">Web &amp; AI</a><a href="#about">Experience</a></nav>
-  <a class="btn blue" href="#contact">Hire me</a>
-</div></header>
-
-<main id="top">
-<div class="wrap">
-  <div class="hero">
-    <div>
-      <span class="badge"><b></b>Sargodha, Pakistan · available for remote work</span>
-      <h1>Abdul Qayyum</h1>
-      <p class="role">Full-stack, Android and Unity developer</p>
-      <p class="lede">I build products end to end: the app, the web app behind it, the cloud it runs on, and the Google Play release. I also make Unity games and animated videos. Right now I keep a production AI captioning SaaS fast and stable on AWS, and run DUODEVS, my own app studio.</p>
-      <div class="cta">
-        <button class="btn blue" id="copy-email" type="button">Copy email</button>
-        <a class="btn line" href="#work">See my work</a>
-      </div>
-      <p id="copied" aria-live="polite"></p>
-    </div>
-    <div class="stage" aria-label="Paw Shelter on a laptop and a Short on a phone">
-      <div class="laptop">
-        <div class="screen"><img src="media/paw-unity.jpg" alt="Paw Shelter Unity game: shelter rooms, pets and upgrade spots"></div>
-        <div class="base"></div>
-      </div>
-      <div class="phone"><img src="media/short-ant.jpg" alt="Animated Short: what if you shrank to the size of an ant"></div>
-      <div class="chip"><img src="icons/nitroapex.png" alt=""><div><b>Nitro Apex</b><span>Live on Google Play</span></div></div>
-    </div>
-  </div>
-
-  <div class="stats">
-    <div><b>15+</b><span>Android apps and games built</span></div>
-    <div><b>7</b><span>Unity games made</span></div>
-    <div><b>12</b><span>animated Short episodes made</span></div>
-    <div><b>12</b><span>production releases in one week</span></div>
-  </div>
-</div>
-
-<section id="work"><div class="wrap">
-  <div class="head">
-    <span class="kicker">Case study · client work · Oct 2026 to now</span>
-    <h2>Bolti AI: keeping video exports from taking the server down</h2>
-    <p>Bolti adds animated captions to short videos in English and Urdu. I took over the live codebase (Next.js site, Flutter app, Whisper transcription server) and rebuilt the export path.</p>
-  </div>
-  <div class="case">
-    <ul>
-      <li><b>The problem:</b> every caption export ran FFmpeg and Canvas on a small web server, and heavy jobs could exhaust its memory.</li>
-      <li>Moved rendering to an AWS Lambda worker, with a 20-second fallback to the local worker if Lambda doesn't pick the job up.</li>
-      <li>Built an authenticated TLS tunnel so Lambda reaches the private PostgreSQL database without opening the database port.</li>
-      <li>Replaced blocking requests with a job queue that shows live 0–100% progress and returns a signed CloudFront download link.</li>
-      <li>Combined three caption render passes into a single FFmpeg encode, and added CDN delivery and 720p previews inside the AWS free tier.</li>
-      <li>Shipped 12 production releases (v54 to v65) in one week (the site is now on v106), plus Android app updates (v1.44) on Google Play.</li>
-      <li>Made the admin panel work on phones, and built face tracking that reframes wide videos to 9:16 and keeps captions on the speaker.</li>
-      <li>Designed and built 15+ animated caption templates for the editor, in English and Urdu, from mood boards and sample renders to production code.</li>
-      <li>Added a spending cap on Lambda and fixed an export crash, so cloud costs stay predictable.</li>
-    </ul>
-    <div>
-      <div class="diagram" role="img" aria-label="Export architecture: the editor posts a job to the Next.js app on EC2, which stores it in PostgreSQL and sends it to a Lambda worker. The worker reads the database through a TLS tunnel, renders with FFmpeg, uploads to S3, and the user downloads through CloudFront.">
-        <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
-          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted);stroke:none"/></marker></defs>
-          <rect class="box" x="10" y="20" width="120" height="50" rx="8"/><text x="22" y="42">Editor</text><text class="sub" x="22" y="58">browser / app</text>
-          <rect class="box" x="170" y="20" width="130" height="50" rx="8"/><text x="182" y="42">Next.js on EC2</text><text class="sub" x="182" y="58">PM2 · Nginx</text>
-          <rect class="box" x="170" y="120" width="130" height="50" rx="8"/><text x="182" y="142">PostgreSQL</text><text class="sub" x="182" y="158">export_jobs queue</text>
-          <rect class="box hot" x="330" y="20" width="120" height="50" rx="8"/><text x="342" y="42">Lambda worker</text><text class="sub" x="342" y="58">FFmpeg + Canvas</text>
-          <rect class="box" x="330" y="120" width="120" height="50" rx="8"/><text x="342" y="142">S3</text><text class="sub" x="342" y="158">rendered MP4</text>
-          <rect class="box" x="170" y="225" width="130" height="50" rx="8"/><text x="182" y="247">CloudFront</text><text class="sub" x="182" y="263">signed URL</text>
-          <path d="M130 45 H166" marker-end="url(#ar)"/>
-          <path d="M235 70 V116" marker-end="url(#ar)"/>
-          <path d="M300 45 H326" marker-end="url(#ar)"/>
-          <path class="hot" d="M360 70 C360 100 320 120 304 135" marker-end="url(#ar)"/>
-          <text class="sub" x="366" y="98">TLS tunnel</text>
-          <path d="M390 70 V116" marker-end="url(#ar)"/>
-          <path d="M390 170 V250 H304" marker-end="url(#ar)"/>
-          <path d="M170 250 H70 V74" marker-end="url(#ar)"/>
-          <text class="sub" x="76" y="244">download</text>
-        </svg>
-      </div>
-      <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">AWS Lambda</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">FFmpeg</span><span class="tag">Flutter</span></div>
-    </div>
-  </div>
-  <div class="tpl">
-    <div>
-      <span class="kicker">Caption templates</span>
-      <h3>15+ animated caption styles I designed and built</h3>
-      <p>Each one animates word by word in sync with the voice, works in English and Urdu, and renders the same in the live editor and in the exported video. Several were rebuilt to match reference videos the client supplied.</p>
-    </div>
-    <div class="tpl-list">
-      <div><b>Ember Pop</b><span>keywords pop in orange to red</span></div>
-      <div><b>Luxe Mix</b><span>glossy keywords rise in with a blur</span></div>
-      <div><b>Josh</b><span>big keyword with small words pinned to its corners</span></div>
-      <div><b>Dhamaka</b><span>explosive bold hook style</span></div>
-      <div><b>Bayaan</b><span>bold hero captions</span></div>
-      <div><b>QALAM</b><span>Urdu calligraphy style</span></div>
-      <div><b>Safed Stroke</b><span>clean white brush stroke</span></div>
-      <div><b>Chat Bubble</b><span>lines arrive as chat messages</span></div>
-      <div><b>Comic Boom</b><span>comic burst slams in with the word</span></div>
-      <div><b>Bubble Gum</b><span>pink bubble letters with floating balls</span></div>
-      <div><b>Doodle Pop</b><span>hand-drawn doodles around the text</span></div>
-      <div><b>Emoji Pop</b><span>matching emoji pop beside keywords</span></div>
-      <div><b>Liquid Chrome</b><span>shiny metallic headline words</span></div>
-      <div><b>Face Follow</b><span>captions track the speaker's face</span></div>
-      <div><b>Newspaper Cutout</b><span>ransom-note paper cut letters</span></div>
-      <div><b>Research Highlighter</b><span>marker sweeps over key facts</span></div>
-    </div>
-  </div>
+<body style="--c:#ff7a2f">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w"><a class="name" href="index.html">Abdul Qayyum</a>
+<nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#more">More projects</a><a href="index.html#about">About</a></nav>
+<a class="btn" href="#contact">Contact</a></div></header>
+<main id="main">
+<section class="hero" id="hero"><div class="w">
+<div class="intro"><h1>Abdul Qayyum</h1><div><p>I'm a full-stack, Android and Unity developer. I build web products and the servers behind them, apps for Google Play, and 3D games.</p>
+<div class="cta"><a class="btn" href="#work">See my work</a><a class="btn o" href="#contact">Get in touch</a></div></div></div>
+<div class="tabs" role="tablist" aria-label="Featured projects"><button role="tab" id="t-city-drift" aria-controls="screen" aria-selected="true" tabindex="0" data-c="#ff7a2f" data-m="city-race" data-d="An open city with 29 driving missions, made in Unity." data-s="city-drift">City Drift</button><button role="tab" id="t-skyhop-pilot" aria-controls="screen" aria-selected="false" tabindex="-1" data-c="#6cc4f5" data-m="skyhop-air.jpg" data-d="A flying game with real aerodynamics and a 12 km island." data-s="skyhop-pilot">SkyHop Pilot</button><button role="tab" id="t-paw-shelter" aria-controls="screen" aria-selected="false" tabindex="-1" data-c="#ff9fc4" data-m="paw-unity.jpg" data-d="An idle game about running an animal shelter." data-s="paw-shelter">Paw Shelter</button><button role="tab" id="t-nitro-apex" aria-controls="screen" aria-selected="false" tabindex="-1" data-c="#ff5d55" data-m="nitro-tokyo.jpg" data-d="Street racing, live on Google Play." data-s="nitro-apex">Nitro Apex</button><button role="tab" id="t-animated-shorts" aria-controls="screen" aria-selected="false" tabindex="-1" data-c="#8fd7a8" data-m="short-wide.jpg" data-d="Cartoon science Shorts, drawn in code." data-s="animated-shorts">Shorts</button></div>
+<div class="screen" id="screen" role="tabpanel" aria-labelledby="t-city-drift"><div class="m" id="m"><video muted loop playsinline autoplay poster="media/city-race.jpg" src="media/city-race.mp4" aria-label="City Drift gameplay"></video></div>
+<div class="cap"><p id="d">An open city with 29 driving missions, made in Unity.</p><button type="button" id="pause">Pause</button><a id="go" href="work/city-drift.html">About this project</a></div></div>
 </div></section>
-
-<section id="games" class="alt"><div class="wrap">
-  <div class="head">
-    <span class="kicker">Unity and 3D</span>
-    <h2>Games built for phones</h2>
-    <p>Mobile games in Unity, with 3D models, maps and sound made by me, tuned to run smoothly on low-end Android phones.</p>
-  </div>
-  <article class="feature">
-    <div class="pics"><img src="media/skyhop-air.jpg" alt="SkyHop Pilot: small plane cruising over an island airport, with flight HUD"></div>
-    <div class="body">
-      <div><h3>SkyHop Pilot</h3><span class="status">Unity 6 · Android · in development</span></div>
-      <p>A casual flight game with semi-real physics: fly island-hopping routes between airports, land on time and unlock new planes.</p>
-      <ul>
-        <li>Real aerodynamics: lift and stall from angle of attack, drag, flaps, wind gusts and ground effect</li>
-        <li>12 km island with 5 airports, a city, towns, road traffic, ships and mountains</li>
-        <li>5 planes modelled in Blender with Python, and crashes that break the plane apart</li>
-        <li>Automatic test flights check take-off, climb, stall and landing numbers for every plane</li>
-      </ul>
-      <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Flight physics</span><span class="tag">Blender</span></div>
-    </div>
-  </article>
-  <article class="feature">
-    <div class="pics"><img src="media/paw-unity.jpg" alt="Paw Shelter: shelter rooms with pets, staff and upgrade spots"></div>
-    <div class="body">
-      <div class="top"><img src="icons/pawshelter.png" alt="Paw Shelter app icon"><div><h3>Paw Shelter</h3><span class="status">Unity 6 · Android · in testing</span></div></div>
-      <p>An idle tycoon game where you run an animal shelter: rescue pets, bathe, groom and treat them, then find them homes.</p>
-      <ul>
-        <li>Four stores on one street that keep earning while you're away</li>
-        <li>Hero upgrades, gems, perks and a guided tutorial for new players</li>
-        <li>Every model made in Blender with Python scripts, with real sound effects</li>
-        <li>Rebuilt from a web prototype in Unity for speed on low-end phones</li>
-      </ul>
-      <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Blender</span><span class="tag">URP</span></div>
-    </div>
-  </article>
-  <div class="grid3">
-    <article class="card"><img src="media/sunset-racer.jpg" alt="Sunset Apex Racer: motorbike on a coastal mountain road at sunset"><div class="in"><h3>Sunset Apex Racer</h3><p>Motorbike racing along a coastal mountain road: cliffside curves, a tunnel bridge and an uphill hairpin, lit by a low sunset.</p><div class="tags"><span class="tag">Unity</span><span class="tag">PBR textures</span></div></div></article>
-    <article class="card"><img src="media/swamp-4x4.jpg" alt="Swamp Torque 4x4: lifted truck with bikes and buggies on a dirt road"><div class="in"><h3>Swamp Torque 4x4</h3><p>Off-road driving through bayou mud, river fords and red-clay hills, with a garage, checkpoints, storm mode and 4WD controls.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Android</span><span class="tag">Vehicle physics</span></div></div></article>
-    <article class="card"><img src="media/skyline-docks.jpg" alt="Skyline Parkour floating island course"><div class="in"><h3>Skyline Parkour</h3><p>Competitive 3D parkour game with floating-island courses, built for 60 fps on mid-range phones and shipped as a signed APK.</p><div class="tags"><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">C#</span></div></div></article>
-    <article class="card"><img src="media/city-downtown.jpg" alt="Open-world city map rendered in Blender: downtown street"><div class="in"><h3>Open-world city map</h3><p>A 1.8 km game map generated in Blender with Python: roads, cars, enterable interiors, natural trees and districts styled after Japan, India, the UK and more.</p><div class="tags"><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">glTF</span></div></div></article>
-  </div>
-</div></section>
-
-<section id="video"><div class="wrap">
-  <div class="head">
-    <span class="kicker">Video and motion</span>
-    <h2>Animated videos, made in code</h2>
-    <p>Shorts, long-form documentaries and explainers. Characters, frames, voice and sound are generated with Python and finished in FFmpeg, so a full episode can be made in a day.</p>
-  </div>
-  <h3 class="sub-h">Animated Shorts series · 12 episodes</h3>
-  <div class="shorts">
-    <div class="short"><video controls preload="metadata" playsinline poster="media/short-brain.jpg" src="media/short-brain.mp4"></video><h3>Your brain is lying to you</h3><span class="meta">9:16 · 60 fps · 55 s</span></div>
-    <div class="short"><video controls preload="metadata" playsinline poster="media/short-earth.jpg" src="media/short-earth.mp4"></video><h3>Jumping through the Earth</h3><span class="meta">9:16 · 60 fps · 52 s</span></div>
-    <div class="short"><video controls preload="metadata" playsinline poster="media/short-ant.jpg" src="media/short-ant.mp4"></video><h3>Shrinking to ant size</h3><span class="meta">9:16 · 60 fps · 54 s</span></div>
-    <div class="channel">
-      <img src="media/short-car.jpg" alt="Waitt, Whatt Short thumbnail">
-      <div>
-        <span class="kicker">My YouTube channel</span>
-        <h3>Waitt, Whatt</h3>
-        <p>Fact and what-if Shorts with a cartoon mascot, karaoke captions and sound design. Each episode comes with thumbnails, titles and fact-check notes. 7K+ views so far.</p>
-        <a class="btn" href="https://www.youtube.com/@waittwhat23" target="_blank" rel="noopener">Watch on YouTube</a>
-      </div>
-    </div>
-  </div>
-  <h3 class="sub-h">Long-form finance documentaries</h3>
-  <div class="videos two">
-    <div class="vid"><video controls preload="metadata" playsinline poster="media/fed-debt.jpg" src="media/fed-debt.mp4"></video><h3>The Fed debt trap</h3><span class="meta">16:9 · 13 min · opening 45 s shown</span><p>Hand-drawn presenter, live charts and chapter cards explaining how rising yields squeeze government debt.</p></div>
-    <div class="vid"><video controls preload="metadata" playsinline poster="media/ai-boom.jpg" src="media/ai-boom.mp4"></video><h3>The AI boom and the 2000 twist</h3><span class="meta">16:9 · 9.5 min · opening 45 s shown</span><p>Compares today's AI spending with railroads, highways and the dot-com era, using animated data charts in 12 chapters.</p></div>
-  </div>
-  <h3 class="sub-h">Explainers and client edit tests</h3>
-  <div class="videos">
-    <div class="vid"><video controls preload="metadata" playsinline poster="media/vox-boarding.jpg" src="media/vox-boarding.mp4"></video><h3>Editorial explainer: airline boarding</h3><span class="meta">16:9 · 1080p · 74 s</span><p>Paper-card collage with torn photos, highlighter reveals and an animated bar chart timed to the narration.</p></div>
-    <div class="vid"><video controls preload="metadata" playsinline poster="media/vox-tibet.jpg" src="media/vox-tibet.mp4"></video><h3>Map explainer: why planes avoid Tibet</h3><span class="meta">16:9 · 1080p · 66 s</span><p>Animated map, plateau outline and an altitude diagram, with labelled flight corridors.</p></div>
-    <div class="vid"><video controls preload="metadata" playsinline poster="media/forged.jpg" src="media/forged.mp4"></video><h3>Documentary scene: forged paintings</h3><span class="meta">16:9 · 1080p · 30 s · edit test to a client brief</span><p>Spotlit gallery from the supplied storyboard and voice-over, with rolling price graphics and subtitles.</p></div>
-  </div>
-</div></section>
-
-<section id="apps" class="alt"><div class="wrap">
-  <div class="head">
-    <span class="kicker">DUODEVS studio</span>
-    <h2>Apps and games for Google Play</h2>
-    <p>Each one is a signed release with a store listing and privacy policy. Most run fully offline with no data collection.</p>
-  </div>
-  <div class="apps">
-    <article class="app"><div class="top"><img src="icons/nitroapex.png" alt="Nitro Apex icon"><div><h3>Nitro Apex</h3><small>Live on Google Play · v2.2</small></div></div><p>3D street racing: 14 cars, 12 city circuits, career and weekly events. Rebuilt in Unity, with smarter race AI, rewarded ads and consent.</p></article>
-    <article class="app"><div class="top"><img src="icons/paperly.png" alt="Paperly PDF icon"><div><h3>Paperly PDF</h3><small>com.duodevs.paperly</small></div></div><p>PDF reader with 25+ tools: convert to Word, merge, split, compress, sign and watermark.</p></article>
-    <article class="app"><div class="top"><img src="icons/bubbletubes.png" alt="Bubble Tubes icon"><div><h3>Bubble Tubes</h3><small>com.duodevs.bubbletubes</small></div></div><p>Colour-sort puzzle with 1,000 generated levels, each checked solvable by a test script.</p></article>
-    <article class="app"><div class="top"><img src="icons/blockbloom.png" alt="Block Bloom icon"><div><h3>Block Bloom</h3><small>com.duodevs.blockbloom</small></div></div><p>Garden block puzzle with endless mode and 120 adventure levels in 12 chapters.</p></article>
-    <article class="app"><div class="top"><img src="icons/vidora.png" alt="Vidora Player icon"><div><h3>Vidora Player</h3><small>com.duodevs.vidora</small></div></div><p>Video library and player with continue-watching, a PIN-locked folder and HLS streams.</p></article>
-    <article class="app"><div class="top"><img src="icons/orbithop.png" alt="Orbit Hop icon"><div><h3>Orbit Hop</h3><small>com.duodevs.orbithop</small></div></div><p>One-tap space arcade game with code-drawn critters, combos and daily missions.</p></article>
-    <article class="app"><div class="top"><img src="icons/glowup.png" alt="Glow Up Studio icon"><div><h3>Glow Up Studio</h3><small>com.duodevs.glowupstudio</small></div></div><p>Kids' spa, makeup and dress-up game with a judged fashion challenge.</p></article>
-    <article class="app"><div class="top"><img src="icons/stylishname.png" alt="Stylish Name Maker icon"><div><h3>Stylish Name Maker</h3><small>com.duodevs.stylishname</small></div></div><p>Turns a name into 206 font and decoration styles.</p></article>
-  </div>
-  <p class="also">Also built: Snake Dragon and Sky Bounce (on Google Play with AdMob ads; Snake Dragon's listing is written in 9 languages), Starlight Piano, Fridge Tidy, Escape Run, Bubble Bounce Safari, Tiki Pop Island Safari and HealthMont.</p>
-</div></section>
-
-<section id="tools"><div class="wrap">
-  <div class="head">
-    <span class="kicker">Web and AI</span>
-    <h2>Web apps and AI tools</h2>
-  </div>
-  <article class="site">
-    <img src="media/duodevs-site.jpg" alt="DUODEVS studio website home page">
-    <div class="body">
-      <span class="status">Live · Netlify</span>
-      <h3>DUODEVS studio website</h3>
-      <p>Company site for my app studio: services, process, company details and the privacy policy and terms used by all the studio's Google Play apps. It also hosts the app-ads.txt file that verifies the apps with AdMob.</p>
-      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Netlify</span><span class="tag">AdMob</span></div>
-      <a class="btn line" href="https://duodevss.netlify.app" target="_blank" rel="noopener" style="align-self:start">Visit the site</a>
-    </div>
-  </article>
-  <div class="tools">
-    <article class="app"><h3>Caption Behind Subject</h3><p>AI video pipeline that places animated captions behind the speaker, using person segmentation and alpha compositing. R&amp;D for a client.</p><div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">FFmpeg</span></div></article>
-    <article class="app"><h3>AI Interview Trainer</h3><p>Android app for mock job interviews by chat or voice, with AI feedback per answer and progress tracking. My university project.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">Gemini API</span></div></article>
-    <article class="app"><h3>TrendScope</h3><p>YouTube trends dashboard with engagement scores, a map view, Google sign-in and an admin panel, updated hourly.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">Chart.js</span></div></article>
-    <article class="app"><h3>E-commerce shop</h3><p>Online store with product listing, cart, checkout, user accounts and an admin area.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">REST API</span></div></article>
-  </div>
-</div></section>
-
-<section id="about" class="alt"><div class="wrap split">
-  <div>
-    <span class="kicker">Experience</span>
-    <h2>Experience and education</h2>
-    <div class="time">
-      <div class="entry"><span class="when">Oct 2026 to now</span><h3>Full-Stack Developer (contract) · Bolti AI</h3><p>Own the web app, cloud infrastructure and caption templates for an AI video-captioning SaaS. Moved exports to AWS Lambda, added a job queue and CDN, and wrote the technical handover.</p></div>
-      <div class="entry"><span class="when">2026 to now</span><h3>Founder and Lead Developer · DUODEVS</h3><p>Studio in Sargodha building Android apps, Unity games, websites and CRM tools for local and international clients. 15+ apps and games built.</p></div>
-      <div class="entry"><span class="when">2026 to now</span><h3>Video producer and 3D artist</h3><p>Run the Waitt, Whatt animated Shorts channel (12 episodes from one automated pipeline), make long-form finance documentaries and explainers, and do sound design (SFX and music) for client edits, with code-driven animation, Blender and FFmpeg.</p></div>
-      <div class="entry"><span class="when">In progress</span><h3>Bachelor's in Information Technology</h3><p>Pursuing my IT degree alongside client and studio work.</p></div>
-    </div>
-  </div>
-  <div>
-    <span class="kicker">Toolkit</span>
-    <h2>What I work with</h2>
-    <div class="skills">
-      <div><h3>Mobile</h3><div class="tags"><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Jetpack Compose</span><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">AdMob</span></div></div>
-      <div><h3>Web and backend</h3><div class="tags"><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span></div></div>
-      <div><h3>Cloud</h3><div class="tags"><span class="tag">AWS Lambda</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">Nginx</span></div></div>
-      <div><h3>Games and 3D</h3><div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Blender (Python)</span><span class="tag">Three.js</span></div></div>
-      <div><h3>Video</h3><div class="tags"><span class="tag">Python</span><span class="tag">FFmpeg</span><span class="tag">OpenCV</span><span class="tag">Sound design</span></div></div>
-    </div>
-  </div>
-</div></section>
-
-<section id="contact" class="contact"><div class="wrap">
-  <div>
-    <span class="kicker">Contact</span>
-    <h2 style="margin-top:10px">Have a product to build?</h2>
-    <a class="btn" href="mailto:abdulqayyum8144@gmail.com">Email me</a>
-  </div>
-  <ul>
-    <li><span>abdulqayyum8144@gmail.com</span></li>
-    <li><a href="https://duodevss.netlify.app" target="_blank" rel="noopener">duodevss.netlify.app</a></li>
-    <li>Sargodha, Punjab, Pakistan</li>
-  </ul>
-</div></section>
-</main>
-<footer><div class="wrap">© 2026 Abdul Qayyum · DUODEVS</div></footer>
-
+<div class="w"><div class="facts"><div><b>7</b><span>games made in Unity</span></div><div><b>15+</b><span>Android apps and games</span></div><div><b>13</b><span>animated Shorts for my own channel</span></div><div><b>v115</b><span>the Bolti website version I last released</span></div></div></div>
+<section class="sec" id="work"><div class="w"><h2>Work</h2><p>Seven main projects. Open any of them to see how it was built and which problems I had to solve.</p><div class="work"><a class="p big" style="--c:#ffd23f" href="work/bolti.html"><figure><svg class="dia" viewBox="0 0 980 400" role="img" aria-label="How a Bolti export runs: the editor sends a job to the Next.js app, the app stores it in PostgreSQL and starts a Lambda worker, the worker renders the video, saves it to S3, and the user downloads it through CloudFront. If Lambda does not pick the job up in 20 seconds a local worker takes it.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101418"/></marker></defs>
+<g class="l"><path d="M202 78H284" marker-end="url(#a)"/><path d="M482 78H604" marker-end="url(#a)"/><path d="M385 114V176" marker-end="url(#a)"/><path d="M660 114C660 170 570 214 486 214" class="da" marker-end="url(#a)"/><path d="M780 114V176" marker-end="url(#a)"/><path d="M780 250V338H486" marker-end="url(#a)"/><path d="M286 338H112V118" marker-end="url(#a)"/></g>
+<rect class="b" x="22" y="42" width="180" height="72" rx="10"/><text x="42" y="74">Editor</text><text class="s" x="42" y="95">website and phone app</text>
+<rect class="b" x="288" y="42" width="194" height="72" rx="10"/><text x="308" y="74">Next.js on EC2</text><text class="s" x="308" y="95">takes the export job</text>
+<rect class="b h" x="608" y="42" width="344" height="72" rx="10"/><text x="628" y="74" style="fill:#fff">AWS Lambda worker</text><text class="s" x="628" y="95" style="fill:#d5dade">FFmpeg + Canvas, one encode</text>
+<rect class="b" x="288" y="180" width="194" height="70" rx="10"/><text x="308" y="211">PostgreSQL</text><text class="s" x="308" y="232">job queue, live 0 to 100%</text>
+<rect class="b" x="690" y="180" width="180" height="70" rx="10"/><text x="710" y="211">S3</text><text class="s" x="710" y="232">finished MP4</text>
+<rect class="b" x="288" y="303" width="194" height="70" rx="10"/><text x="308" y="334">CloudFront</text><text class="s" x="308" y="355">signed download link</text>
+<text class="s" x="556" y="246">private TLS tunnel</text><text class="s" x="130" y="326">download</text>
+</svg><svg class="dia mini" viewBox="0 0 360 202" aria-hidden="true"><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101418"/></marker></defs><g class="l"><path d="M150 52H206" marker-end="url(#a2)"/><path d="M280 80V118" marker-end="url(#a2)"/><path d="M210 150H154" marker-end="url(#a2)"/><path d="M80 122V84" marker-end="url(#a2)"/></g>
+<rect class="b" x="14" y="24" width="136" height="56" rx="9"/><text x="82" y="58">Next.js app</text><rect class="b h" x="210" y="24" width="136" height="56" rx="9"/><text x="278" y="58" style="fill:#fff">AWS Lambda</text>
+<rect class="b" x="210" y="122" width="136" height="56" rx="9"/><text x="278" y="156">S3 storage</text><rect class="b" x="14" y="122" width="136" height="56" rx="9"/><text x="82" y="156">CloudFront</text></svg></figure><div class="t"><h3>Bolti AI</h3><span class="k">Web and cloud</span><p>An AI captioning product in English and Urdu. I look after the website, the phone app and the servers.</p></div></a><a class="p" style="--c:#ff7a2f" href="work/city-drift.html"><figure><img src="media/city-gp.jpg" alt="" loading="lazy"></figure><div class="t"><h3>City Drift</h3><span class="k">Unity game</span><p>An open-world driving game: 256 city blocks, 29 missions, and a robot driver that tests them.</p></div></a><a class="p" style="--c:#6cc4f5" href="work/skyhop-pilot.html"><figure><img src="media/skyhop-air.jpg" alt="" loading="lazy"></figure><div class="t"><h3>SkyHop Pilot</h3><span class="k">Unity game</span><p>A relaxed flying game with real aerodynamics, five planes and a 12 km island.</p></div></a><a class="p" style="--c:#ff9fc4" href="work/paw-shelter.html"><figure><img src="media/paw-unity.jpg" alt="" loading="lazy"></figure><div class="t"><h3>Paw Shelter</h3><span class="k">Unity game</span><p>An idle tycoon game about running an animal shelter, rebuilt in Unity for low-end phones.</p></div></a><a class="p" style="--c:#ff5d55" href="work/nitro-apex.html"><figure><img src="media/nitro-tokyo.jpg" alt="" loading="lazy"></figure><div class="t"><h3>Nitro Apex</h3><span class="k">Android game</span><p>A street racing game on Google Play, with 18 tracks and a 20-round career.</p></div></a><a class="p" style="--c:#8fd7a8" href="work/animated-shorts.html"><figure class="trio"><img src="media/short-ant.jpg" alt="" loading="lazy"><img src="media/short-fall.jpg" alt="" loading="lazy"><img src="media/short-lightning.jpg" alt="" loading="lazy"></figure><div class="t"><h3>Animated Shorts</h3><span class="k">Video</span><p>13 cartoon science Shorts for my own YouTube channel, drawn entirely in code.</p></div></a><a class="p" style="--c:#c9b6ff" href="work/explainers.html"><figure><img src="media/fed-debt.jpg" alt="" loading="lazy"></figure><div class="t"><h3>Explainers and documentaries</h3><span class="k">Video</span><p>Finance documentaries and editorial explainers with maps, charts and paper-cut style.</p></div></a></div></div></section>
+<section class="sec" id="more" style="padding-top:0"><div class="w"><h2>More projects</h2>
+<div class="chips" role="group" aria-label="Filter projects"><button type="button" data-f="" aria-pressed="true">All</button><button type="button" data-f="game" aria-pressed="false">Games</button><button type="button" data-f="web" aria-pressed="false">Web and AI</button><button type="button" data-f="app" aria-pressed="false">Apps</button></div>
+<ul class="list" id="list"><li data-g="web"><img src="media/duodevs-site.jpg" alt="" loading="lazy"><h3><a href="https://duodevss.netlify.app" target="_blank" rel="noopener">DUODEVS website</a></h3><p>The site of my app studio, with the policies its Google Play apps use.</p><small>HTML, CSS, Netlify</small></li><li data-g="web"><span class="no" aria-hidden="true">C</span><h3>Caption Behind Subject</h3><p>Places animated captions behind the person in a video.</p><small>Python, OpenCV, FFmpeg</small></li><li data-g="web"><span class="no" aria-hidden="true">A</span><h3>AI Interview Trainer</h3><p>Practise job interviews by chat or voice, with feedback on each answer.</p><small>Flutter, Gemini API</small></li><li data-g="web"><span class="no" aria-hidden="true">T</span><h3>TrendScope</h3><p>A YouTube trends dashboard with scores, a map view and an admin panel.</p><small>Node.js, MySQL</small></li><li data-g="web"><span class="no" aria-hidden="true">O</span><h3>Online shop</h3><p>Products, cart, checkout, accounts and an admin area.</p><small>JavaScript, Node.js</small></li><li data-g="game"><img src="media/swamp-4x4.jpg" alt="" loading="lazy"><h3>Swamp Torque 4x4</h3><p>Off-road driving through mud, rivers and red-clay hills.</p><small>Unity</small></li><li data-g="game"><img src="media/sunset-racer.jpg" alt="" loading="lazy"><h3>Sunset Apex Racer</h3><p>Motorbike racing on a coastal mountain road.</p><small>Unity</small></li><li data-g="game"><img src="media/skyline-docks.jpg" alt="" loading="lazy"><h3>Skyline Parkour</h3><p>Parkour on floating islands, made for 60 fps on mid-range phones.</p><small>Unity, Blender</small></li><li data-g="game"><img src="icons/snakedragon.png" alt="" loading="lazy"><h3>Snake Dragon</h3><p>A modern snake game. Its store page is written in 9 languages.</p><small>Android, on Google Play</small></li><li data-g="game"><span class="no" aria-hidden="true">S</span><h3>Sky Bounce</h3><p>A casual arcade game, supported by ads.</p><small>Android, on Google Play</small></li><li data-g="game"><img src="icons/bubbletubes.png" alt="" loading="lazy"><h3>Bubble Tubes</h3><p>Colour-sort puzzle with 1,000 levels, each one checked by a script.</p><small>Android</small></li><li data-g="game"><img src="icons/blockbloom.png" alt="" loading="lazy"><h3>Block Bloom</h3><p>Garden block puzzle with 120 adventure levels.</p><small>Android</small></li><li data-g="game"><img src="icons/orbithop.png" alt="" loading="lazy"><h3>Orbit Hop</h3><p>One-tap space arcade game with daily missions.</p><small>Android</small></li><li data-g="game"><img src="icons/glowup.png" alt="" loading="lazy"><h3>Glow Up Studio</h3><p>A spa, makeup and dress-up game for kids.</p><small>Android</small></li><li data-g="app"><img src="icons/paperly.png" alt="" loading="lazy"><h3>Paperly PDF</h3><p>PDF reader with 25+ tools: convert, merge, split, compress and sign.</p><small>Android</small></li><li data-g="app"><img src="icons/vidora.png" alt="" loading="lazy"><h3>Vidora Player</h3><p>Video player with a locked folder and continue watching.</p><small>Android</small></li><li data-g="app"><img src="icons/stylishname.png" alt="" loading="lazy"><h3>Stylish Name Maker</h3><p>Turns a name into 206 font and decoration styles.</p><small>Android</small></li></ul></div></section>
+<section class="sec soft" id="about"><div class="w two"><div><h2>Experience</h2><ul class="jobs"><li><span>Oct 2026 to now</span><div><h3>Full-stack developer, Bolti AI</h3><p>Contract. I run the website, the cloud setup and the caption templates of an AI video captioning product, and build its app updates.</p></div></li><li><span>2026 to now</span><div><h3>Founder, DUODEVS</h3><p>My studio in Sargodha. We make Android apps, Unity games, websites and business tools for clients here and abroad.</p></div></li><li><span>2026 to now</span><div><h3>Animator and video producer</h3><p>I run the Waitt, Whatt channel and make explainers, documentaries and sound design.</p></div></li><li><span>In progress</span><div><h3>Bachelor's in Information Technology</h3><p>I study alongside client and studio work.</p></div></li></ul></div>
+<div><h2>Tools I use</h2><dl class="skill"><div><dt>Web and backend</dt><dd>TypeScript, Next.js, React, Node.js, PostgreSQL, MySQL</dd></div><div><dt>Cloud</dt><dd>AWS Lambda, EC2, S3, CloudFront, Nginx, Linux</dd></div><div><dt>Mobile</dt><dd>Kotlin, Java, Jetpack Compose, Flutter, Firebase, AdMob</dd></div><div><dt>Games and 3D</dt><dd>Unity, C#, Blender with Python, Three.js</dd></div><div><dt>Video</dt><dd>Python, FFmpeg, Skia, OpenCV, sound design</dd></div></dl></div></div></section>
+<section class="end sec" id="contact"><div class="w"><h2>Have something to build?</h2>
+<div class="row"><div class="cta"><a class="btn" href="mailto:abdulqayyum8144@gmail.com">Email me</a><button class="btn o" type="button" id="copy" onclick="navigator.clipboard.writeText('abdulqayyum8144@gmail.com').then(()=>this.textContent='Copied').catch(()=>this.textContent='abdulqayyum8144@gmail.com')">Copy email address</button></div>
+<ul><li>abdulqayyum8144@gmail.com</li><li><a href="https://duodevss.netlify.app" target="_blank" rel="noopener">DUODEVS studio</a> and <a href="https://www.youtube.com/@waittwhat23" target="_blank" rel="noopener">YouTube</a></li><li>Sargodha, Pakistan. Open to remote work.</li></ul></div>
+<footer>© 2026 Abdul Qayyum</footer></div></section>
 <script>
 {
-const b=document.getElementById('copy-email'),out=document.getElementById('copied'),email='abdulqayyum8144@gmail.com';
-b.addEventListener('click',()=>{navigator.clipboard.writeText(email).then(()=>{out.textContent='Copied '+email}).catch(()=>{out.textContent=email})});
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('.tabs button')],still=matchMedia('(prefers-reduced-motion:reduce)').matches,pause=$('#pause');
+const vid=()=>$('#m video');
+const label=()=>{const v=vid();pause.hidden=!v;if(v)pause.textContent=v.paused?'Play video':'Pause';pause.classList.toggle('on',!!v&&v.paused)};
+const watch=v=>{v.addEventListener('play',label);v.addEventListener('pause',label)};
+const show=b=>{tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+ const m=b.dataset.m,box=$('#m'),isImg=m.endsWith('.jpg');let el;
+ if(isImg){el=new Image();el.src='media/'+m;el.alt=b.textContent}
+ else{el=document.createElement('video');Object.assign(el,{muted:true,loop:true,playsInline:true,autoplay:!still,poster:'media/'+m+'.jpg',src:'media/'+m+'.mp4'});el.setAttribute('aria-label',b.textContent+' gameplay');watch(el)}
+ box.replaceChildren(el);$('#hero').style.setProperty('--c',b.dataset.c);$('#d').textContent=b.dataset.d;$('#go').href='work/'+b.dataset.s+'.html';$('#screen').setAttribute('aria-labelledby',b.id);label()};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>show(b));b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];show(n);n.focus()}})});
+pause.addEventListener('click',()=>{const v=vid();if(v)v.paused?v.play():v.pause()});
+watch(vid());if(still)vid().pause();label();
+const chips=[...document.querySelectorAll('.chips button')];
+chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));document.querySelectorAll('#list li').forEach(l=>l.hidden=!!c.dataset.f&&l.dataset.g!==c.dataset.f)}));
 }
-</script>
+</script></main>
 </body>
 </html>
