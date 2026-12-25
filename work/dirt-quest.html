@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dirt Quest, by Abdul Qayyum</title>
+<meta name="description" content="A dirt bike adventure with five areas, 30 missions and six bikes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Dirt Quest, by Abdul Qayyum"><meta property="og:description" content="A dirt bike adventure with five areas, 30 missions and six bikes.">
+<meta property="og:image" content="https://abdulqayyum81.github.io/media/dirt-canyon.jpg"><meta property="og:url" content="https://abdulqayyum81.github.io/work/dirt-quest.html"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232442ff'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='800' font-size='15' fill='%23fff'%3EAQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="../style.css?v=9">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w"><a class="name" href="../index.html">Abdul Qayyum</a>
+<nav aria-label="Main"><a href="../index.html#development">Development</a><a href="../index.html#games">Games</a><a href="../index.html#apps">Apps</a><a href="../index.html#video">Video</a><a href="../index.html#about">About</a></nav><a class="btn" href="#contact">Contact</a></div></header>
+<main id="main"><div class="ph"><div class="w"><a class="back" href="../index.html#games">Back to Games</a><h1>Dirt Quest</h1><p class="lead">Ride through forest, canyon, mud, snow and lava. There are 30 missions, from races and duels to outrunning an avalanche.</p></div></div>
+<div class="w"><div class="shot"><img src="../media/dirt-canyon.jpg" alt="Dirt Quest screenshot"></div><dl class="meta"><div><dt>Role</dt><dd>Everything: code, 3D, design</dd></div><div><dt>When</dt><dd>December 2026</dd></div><div><dt>Status</dt><dd>In development</dd></div><div><dt>Built with</dt><dd>Unity 6, C#, Blender, Python</dd></div></dl><section class="txt"><h2>The riding</h2><div><ul><li>Real springs at the front and back, so the bike squats, dives and lands with weight.</li><li>Gas in the air lifts the nose and the brake drops it, as on a real motocross bike.</li><li>A clean landing gives a boost. A bad one throws the rider off, and he tumbles.</li><li>Mud slows you down, and ice makes the bike slide.</li></ul></div></section><section class="txt"><h2>The world</h2><div><p>Five areas of one square kilometre each, with their own ground, plants, light and weather. Each has a race loop, a trail and free riding. The land, trees, bikes, riders and most of the pictures are made by Python scripts.</p></div></section><section class="txt"><h2>The missions</h2><div><p>Races, boss duels, time trials, deliveries, long jumps, a slalom, a search for lost hikers, and escapes from a rolling boulder and an avalanche. Every mission has three stars to win.</p></div></section><section class="txt"><h2>Tested by a robot rider</h2><div><p>A robot rides all 30 missions in about 15 seconds of computer time. When I change the bike or a track, I know straight away whether every mission can still be won.</p></div></section><div class="gal"><figure><img src="../media/dirt-pine.jpg" alt="Three riders on a forest track" loading="lazy"><figcaption>Pine Hollow</figcaption></figure><figure><img src="../media/dirt-snow.jpg" alt="A rider jumping in front of snowy mountains" loading="lazy"><figcaption>Snow Peaks</figcaption></figure><figure><img src="../media/dirt-delta.jpg" alt="A rider doing a trick above a muddy track" loading="lazy"><figcaption>Mud Delta</figcaption></figure><figure><img src="../media/dirt-fire.jpg" alt="A rider with both arms up in the air over a volcanic track" loading="lazy"><figcaption>Fire Mountain</figcaption></figure></div></div>
+<a class="next" href="skyhop-pilot.html"><div class="w"><span>Next project</span><h2>SkyHop Pilot</h2></div></a><section class="end sec" id="contact"><div class="w"><h2>Have something to build?</h2>
+<div class="row"><div class="cta"><a class="btn" href="mailto:abdulqayyum8144@gmail.com">Email me</a><button class="btn o" type="button" onclick="navigator.clipboard.writeText('abdulqayyum8144@gmail.com').then(()=>this.textContent='Copied').catch(()=>this.textContent='abdulqayyum8144@gmail.com')">Copy email address</button></div>
+<ul><li>abdulqayyum8144@gmail.com</li><li><a href="https://duodevss.netlify.app" target="_blank" rel="noopener">DUODEVS studio</a> and <a href="https://www.youtube.com/@waittwhat23" target="_blank" rel="noopener">YouTube</a></li><li>Sargodha, Pakistan. Open to remote work.</li></ul></div>
+<footer>© 2026 Abdul Qayyum</footer></div></section></main>
+<script>
+document.querySelectorAll('.vid').forEach(box=>{const v=box.querySelector('video'),b=box.querySelector('button');v.controls=false;b.hidden=false;
+b.addEventListener('click',()=>{b.hidden=true;v.controls=true;v.play().catch(()=>{});v.focus()});
+v.addEventListener('play',()=>{b.hidden=true;v.controls=true;document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})});
+v.addEventListener('error',()=>{if(!box.querySelector('.err'))box.insertAdjacentHTML('beforeend','<a class="err" href="'+v.getAttribute('src')+'">Open this video in a new page</a>')})});
+</script>
+</body>
+</html>
